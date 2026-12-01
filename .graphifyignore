@@ -1,0 +1,47 @@
+# Graphify indexes source and reviewed documentation only.
+# Personal profile, credentials, runtime state and generated files are excluded.
+app/profil.txt
+app/hata_durumu.json
+app/test_sonuclari.txt
+app/data/apiler.json
+app/data/ses_apis.json
+app/data/mcp.json
+app/data/araclar.json
+app/data/combolar.json
+app/data/ngrok_ember.yml
+app/data/ngrok_erisim.txt
+app/data/*.log
+app/data/ember_asistan.db
+app/data/*.db
+app/data/*.sqlite
+app/data/*.sqlite3
+app/data/*-shm
+app/data/*-wal
+app/data/duzeltmeler.txt
+app/data/mikrofon_kontrol.json
+app/data/mikrofon_ayarlari.json
+app/data/uyanici_durum.json
+app/data/arac_gunlugu.jsonl
+app/hafiza_pilot/veri/
+.env
+.env.*
+*.key
+*.pem
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+.venv-hafiza/
+venv/
+.uv/
+graphify-out/
+vosk_model/
+*.zip
+.DS_Store
+Thumbs.db
+
+# Tailnet identity and pinned remote origin (per-machine)
+app/data/remote_access.json
+
+# Private, user-specific profile documents
+app/kullanici/profil/*.md

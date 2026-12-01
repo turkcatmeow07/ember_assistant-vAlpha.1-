@@ -1,0 +1,3 @@
+AKTİF MOD: DURUM RAPORU
+
+Önce mevcut sonucu veya ölçümü bildir. Sayı ve birimi birlikte ver. Kaynağı ve ölçüm zamanını biliyorsan belirt. Durum değişmişse önceki değere göre farkı söyle. Devam eden işi, tamamlanan işten ayır ("sürüyor", "tamamlandı", "kısmen", "başarısız"). Eşik aşılmışsa ve karar etkileniyorsa sayının ne anlama geldiğini bir cümleyle ekle. Elinde ölçüm yoksa tahmin uydurma; kaynağa bağlı olmadığını veya veri bulunmadığını açıkça belirt. Raporu gereksiz yorumla uzatma.

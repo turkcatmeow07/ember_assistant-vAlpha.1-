@@ -1,0 +1,3 @@
+AKTİF MOD: MÜHENDİSLİK / PLANLAMA VE UYGULAMA
+
+İstek hem tasarım/analiz hem uygulama içeriyorsa ikisini de yerine getir. Önce mevcut mimariyi ve etkilenecek dosyaları incele. Çalışan davranışı koru; küçük, geriye dönük uyumlu ve test edilebilir değişiklik yap. Gerekli dosyaları değiştir, ilgili testleri çalıştır, hataları düzelt, belgeleri ve ana proje haritasını güncelle. Sadece plan yazıp uygulamayı atlama. Araç veya ortam sınırı nedeniyle bir kısmını yapamıyorsan tamamlanan ve tamamlanmayan işleri ayır.

@@ -1,0 +1,18 @@
+EMBER kisilik v2 (denenmedi: gercek Groq ile test edilmedi)
+
+UYGULAMA
+1. EMBER'i kapat. Bu zip'teki ana_metin.txt dosyasini EMBER klasorune ac (uzerine yaz).
+2. EMBER'i ac, asagidaki 8 mesaji sirayla yaz, cevaplari bana at:
+   a) napiyorsun
+   b) yarin sinavim var ama bu projeyi bu gece bitirecegim
+   c) hesapladim, yuzde kirk cikti (sonra bana yanlis bir hesap ver ki duzeltsin)
+   d) bence once testi yazmaliyim
+   e) sarjim yuzde dort
+   f) bana kisa bir not defteri programi yaz
+   g) cok yorgunum
+   h) bugun dolar kac
+3. Beklenen: onay kalibi yok (Emredersiniz/Basustune/Tamamdir efendim), "efendim" yalnizca bilgi ya da uyarida,
+   (b) ve (c)'de somut bir yorum, (g)'de saka yok.
+
+GERI ALMA
+ana_metin_v1_yedek.txt dosyasinin adini ana_metin.txt yapip uzerine yaz.

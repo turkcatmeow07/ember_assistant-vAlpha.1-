@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>EMBER · Panel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Ccircle r='80' fill='none' stroke='%2343d9ff' stroke-width='14' stroke-dasharray='300 203'/%3E%3Ccircle r='36' fill='%2343d9ff' opacity='.7'/%3E%3C/svg%3E">
+<style>
+:root{--zemin:#05090d;--yuzey:#09121a;--yuzey2:#0d1b26;--cizgi:rgba(67,217,255,.16);--cyan:#43d9ff;--soluk:#7d96a1;--metin:#d9e8ee;--kehribar:#ff9b3d;--ease:cubic-bezier(.22,.9,.2,1);
+--yazi:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;--mono:"Cascadia Mono",Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0;background:var(--zemin);color:var(--metin);font:15px/1.6 var(--yazi);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+::selection{background:rgba(67,217,255,.28)}
+body{display:grid;grid-template-columns:232px minmax(0,1fr)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* yan menü */
+#yan{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:3px;padding:22px 14px;border-right:1px solid var(--cizgi);background:linear-gradient(var(--yuzey),var(--zemin))}
+.logo{display:flex;align-items:center;gap:11px;padding:0 8px 20px;font:700 13px var(--mono);letter-spacing:.34em;text-decoration:none;color:var(--metin)}
+.logo svg{width:30px;height:30px;color:var(--cyan);transition:color .6s}
+.logo .d{transform-origin:center;animation:don 14s linear infinite}
+@keyframes don{to{transform:rotate(360deg)}}
+body.hata .logo svg{color:var(--kehribar)}
+.nav{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;border-radius:10px;color:var(--soluk);text-align:left;text-decoration:none;transition:color .2s,background .2s}
+.nav svg,.ikon svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover{color:var(--metin);background:var(--yuzey2)}
+.nav[aria-current]{color:var(--cyan);background:var(--yuzey2);box-shadow:inset 2px 0 var(--cyan)}
+.alt{margin-top:auto;display:grid;gap:3px}
+#yd{padding:10px 11px 2px;font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);display:flex;gap:8px;align-items:center}
+#yd i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+body.hata #yd i{background:var(--kehribar);box-shadow:0 0 10px var(--kehribar)}
+
+/* içerik */
+main{padding:30px clamp(18px,4vw,48px) 70px;max-width:1040px;width:100%}
+h1{margin:0;font:600 21px/1.3 var(--yazi)}
+.ipucu{color:var(--soluk);font-size:13.5px;margin:4px 0 22px;max-width:62ch}
+h2{margin:26px 0 10px;font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soluk)}
+.izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;padding:16px 18px}
+.kart .b{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soluk)}
+.kart .s{font:600 28px/1.2 var(--yazi);margin-top:6px}.kart .s small{font:500 13px var(--mono);color:var(--soluk)}
+.liste{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;padding:2px 18px}
+.liste>:first-child{border-top:0}
+.bos{padding:18px 0;color:var(--soluk);font-size:13.5px}
+.et{font:500 11.5px var(--mono);padding:1px 8px;border-radius:20px;border:1px solid var(--cizgi);color:var(--soluk);white-space:nowrap}
+.et.iyi{color:var(--cyan);border-color:rgba(67,217,255,.4)}.et.kotu{color:var(--kehribar);border-color:rgba(255,155,61,.45)}
+.mono{font:12px/1.5 var(--mono);color:var(--soluk);overflow-wrap:anywhere}
+.ikon{width:32px;height:32px;border-radius:9px;display:inline-grid;place-items:center;color:var(--soluk);transition:color .2s,background .2s}
+.ikon svg{width:16px;height:16px}.ikon:hover:not(:disabled){color:var(--metin);background:var(--yuzey2)}
+.ikon.t:hover:not(:disabled){color:var(--kehribar)}.ikon:disabled{opacity:.3;cursor:default}
+.dugme{padding:8px 16px;border-radius:10px;font-weight:600;background:var(--cyan);color:#02161d;transition:opacity .2s}
+.dugme:hover:not(:disabled){opacity:.85}.dugme:disabled{opacity:.35;cursor:default}
+.dugme.k{background:var(--kehribar);color:#201000}.dugme.i{background:transparent;color:var(--metin);border:1px solid var(--cizgi);font-weight:500}
+input.g,select.g{background:var(--zemin);border:1px solid var(--cizgi);border-radius:10px;padding:8px 12px;font:13px var(--mono);min-width:0;width:100%}
+input.g:focus,select.g:focus{border-color:rgba(67,217,255,.5);outline:0}
+select.g{width:auto}
+
+/* satırlar */
+.sat{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:13px 0;border-top:1px solid var(--cizgi);align-items:center}
+.sat.kapali .ad,.sat.kapali .mono{opacity:.45}
+.ad{font-weight:600;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.sat .mono{grid-column:1}.sat .islem{grid-column:2;grid-row:1/span 2;display:flex;align-items:center;gap:1px}
+.sat .not{grid-column:1/-1;color:var(--kehribar)}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:12px}
+form.f label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--soluk)}
+form.f .tam{grid-column:1/-1}form.f .sec{flex-direction:row;align-items:center;gap:9px;color:var(--metin);font-size:13.5px}
+form.f .sec input{width:16px;height:16px;accent-color:var(--cyan)}
+.alt-form{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#msj{flex:1 1 100%;margin:0;font-size:13px;color:var(--kehribar);overflow-wrap:anywhere}#msj.iyi{color:var(--cyan)}
+
+/* combo */
+.rota{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;font-size:13px;color:var(--soluk);padding:14px 0}
+.combo{padding:14px 0;border-top:1px solid var(--cizgi)}
+.cust{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between}
+.dugum{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:5px 0 5px 14px;border-left:2px solid var(--cizgi);margin:4px 0 0 4px}
+.dugum .mono{color:var(--metin);font-size:13px}.dugum .mono.yok{color:var(--kehribar)}
+.dugum .islem{display:flex;align-items:center;gap:1px}.dugum input.g{width:58px;padding:4px 6px}
+.yeni{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0 4px}
+
+/* kullanım */
+.cubuk{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--cizgi);font-size:13.5px}
+.cubuk .iz{height:8px;border-radius:8px;background:var(--yuzey2);overflow:hidden;display:flex}
+.cubuk .iz i{display:block;height:100%;background:var(--cyan);transition:width .5s var(--ease)}.cubuk .iz i.k{background:var(--kehribar)}
+/* günlük */
+.kap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:12px/1.5 var(--mono)}
+th{text-align:left;font-weight:500;color:var(--soluk);padding:10px 10px 8px 0;border-bottom:1px solid var(--cizgi)}
+td{padding:8px 10px 8px 0;border-top:1px solid var(--cizgi);vertical-align:top}td .et{margin:0 4px 4px 0;display:inline-block}
+.iyi{color:var(--cyan)}.kotu{color:var(--kehribar)}
+/* bildirim merkezi */
+.nav .sayac{margin-left:auto;min-width:20px;padding:0 6px;border:1px solid rgba(255,155,61,.45);border-radius:20px;color:var(--kehribar);font:11px var(--mono);text-align:center}
+.bildirim{display:grid;grid-template-columns:1fr auto;gap:7px 14px;padding:15px 0;border-top:1px solid var(--cizgi)}
+.bildirim:first-child{border-top:0}.bildirim .baslik{font-weight:650;display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.bildirim .mesaj{color:var(--soluk);font-size:13px}.bildirim .meta{font:11px var(--mono);color:var(--soluk)}
+.bildirim .eylem{display:flex;gap:5px;align-items:center;grid-column:2;grid-row:1/span 3}
+.bildirim.ertele{opacity:.67}.bildirim.cozuldu .baslik{text-decoration:line-through;text-decoration-color:var(--soluk)}
+.ayarlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:14px 0}
+.ayarlar label{display:flex;flex-direction:column;gap:5px;color:var(--soluk);font-size:12.5px}
+.ayarlar label.sec{flex-direction:row;align-items:center;color:var(--metin);gap:9px}.ayarlar input[type=checkbox]{accent-color:var(--cyan);width:16px;height:16px}
+.bildirim-ust{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+.bildirim-ust .izgara{flex:1 1 100%}
+@media(max-width:760px){.bildirim{grid-template-columns:1fr}.bildirim .eylem{grid-column:1;grid-row:auto;flex-wrap:wrap}.bildirim-ust{align-items:flex-start}}
+
+@media (max-width:760px){
+ body{grid-template-columns:1fr}
+ #yan{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px;border-right:0;border-bottom:1px solid var(--cizgi)}
+ .logo{padding:0 8px 0 4px}.nav{width:auto;padding:8px 10px}.nav span{display:none}.nav[aria-current]{box-shadow:none}.alt{margin:0 0 0 auto;display:flex}#yd{display:none}
+ form.f{grid-template-columns:1fr}.sat{grid-template-columns:1fr}.sat .islem{grid-column:1;grid-row:auto;flex-wrap:wrap}.rota{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav id="yan" aria-label="Panel">
+  <a class="logo" href="#genel"><svg viewBox="-100 -100 200 200"><g class="d"><circle r="82" fill="none" stroke="currentColor" stroke-width="12" stroke-dasharray="300 215" stroke-linecap="round"/></g><circle r="36" fill="currentColor" opacity=".7"/></svg>EMBER</a>
+  <a class="nav" href="#genel" data-s="genel"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Genel</span></a>
+  <a class="nav" href="#saglayicilar" data-s="saglayicilar"><svg viewBox="0 0 24 24"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg><span>Sağlayıcılar</span></a>
+  <a class="nav" href="#ses" data-s="ses"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M7 8v8"/><path d="M17 6v12"/><path d="M3 11v2"/><path d="M21 10v4"/></svg><span>Ses</span></a>
+  <a class="nav" href="#combolar" data-s="combolar"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M6 8.2v7.6"/><path d="M8 6h4a4 4 0 0 1 4 4"/><path d="M8 18h4a4 4 0 0 0 4-4"/></svg><span>Combo'lar</span></a>
+  <a class="nav" href="#kullanim" data-s="kullanim"><svg viewBox="0 0 24 24"><path d="M5 20V11"/><path d="M12 20V4"/><path d="M19 20v-6"/></svg><span>Kullanım</span></a>
+  <a class="nav" href="#gunluk" data-s="gunluk"><svg viewBox="0 0 24 24"><path d="M8 6h12"/><path d="M8 12h12"/><path d="M8 18h12"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/></svg><span>Günlük</span></a>
+  <a class="nav" href="#bildirimler" data-s="bildirimler"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span>Bildirimler</span><b id="bildirim-sayisi" class="sayac" hidden>0</b></a>
+  <div class="alt"><div id="yd"><i></i><span id="yd-y">...</span></div>
+  <a class="nav" href="/" title="Sohbete dön"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Sohbet</span></a></div>
+</nav>
+
+<main>
+<section id="s-genel" hidden>
+  <h1>Genel bakış</h1><p class="ipucu">EMBER'in şu anki durumu. Her şey bu pencereden yönetilir; ayrıca bir şey açmanız gerekmez.</p>
+  <div class="izgara" id="g-kartlar"></div>
+  <h2>Sağlayıcılar</h2><div class="liste" id="g-api"></div>
+  <h2>Sınıf rotaları</h2><div class="liste" id="g-rota"></div>
+  <h2>Son çağrılar</h2><div class="liste" id="g-son"></div>
+</section>
+
+<section id="s-saglayicilar" hidden>
+  <h1>Sağlayıcılar</h1><p class="ipucu">EMBER yukarıdan aşağıya dener, çalışmayana geçer. Combo bağlamadığınız sınıflarda bu sıra geçerlidir; en az bir API açık kalmalı.</p>
+  <div class="kart">
+    <h2>Özel bağlam için varsayılan veri kuralı</h2>
+    <div class="ayarlar">
+      <label>Genel kural<select class="g" id="f-genel-veri"><option value="blocked">Gönderme (önerilen)</option><option value="needs_approval">Her seferinde onay iste</option><option value="always_allow">Gönderime izin ver</option></select></label>
+      <div><button class="dugme i" type="button" id="f-genel-veri-kaydet">Kuralı kaydet</button><span id="f-genel-veri-durum" class="mono" role="status"></span></div>
+      <p class="ipucu tam">Bu kural kişisel bağlamın gönderimini düzenler. “Her seferinde onay iste” yerel sohbette izinli rota kalmadığında tam istek önizlemesi açar; onay yoksa gönderim durur. Sağlayıcıda “Gizli” sınıfını yalnızca kullanım şartlarını kaynaktan doğruladıysanız seçin. Hassas desenler doğrulanmamış sağlayıcılara yine gönderilmez.</p>
+    </div>
+  </div>
+  <div class="liste" id="a-liste"></div>
+  <h2 id="f-baslik">API ekle</h2>
+  <form class="f kart" id="f" autocomplete="off">
+    <label class="tam">Hazır ayar<select class="g" id="f-on"></select></label>
+    <label>Ad<input class="g" id="f-ad" spellcheck="false" placeholder="Groq"></label>
+    <label>Model<input class="g" id="f-model" spellcheck="false" placeholder="openai/gpt-oss-120b"></label>
+    <label class="tam">Adres (OpenAI uyumlu /chat/completions)<input class="g" id="f-adres" spellcheck="false" placeholder="https://..."></label>
+    <label class="tam">Anahtar<input class="g" id="f-anahtar" type="password" spellcheck="false" placeholder="gsk_..."></label>
+    <label class="sec tam"><input id="f-sohbet" type="checkbox">Yalnızca sohbet için (küçük ya da yedek modeller; kod ve ağır konulara girmez)</label>
+    <label>Veri sınıfı<select class="g" id="f-veri-sinifi"><option value="bilinmiyor">Bilinmiyor (varsayılan)</option><option value="dogrulanmis_gizli">Gizli (kaynağını doğruladım)</option><option value="egitimde_kullanilabilir">Eğitimde kullanılabilir</option></select></label>
+    <label>Kişisel veri kuralı<select class="g" id="f-kisisel-veri"><option value="">Genel kuralı kullan</option><option value="blocked">Gönderme</option><option value="needs_approval">Her seferinde onay iste</option><option value="always_allow">Gönderime izin ver</option></select></label>
+    <p class="ipucu tam">“Onay iste”, yerel sohbette seçili rotada izinli başka sağlayıcı yoksa tek sağlayıcıya gidecek tam istek gövdesi için iki dakikalık, tek kullanımlık önizleme açar. Ret, iptal veya audit hatası gönderimi durdurur. Uzak ve agent çağrıları bu onayı alamaz; kapalı kalır. Hassas veri doğrulanmamış sağlayıcıya her seferinde kullanıcı onayı olmadan gönderilmez.</p>
+    <div class="alt-form"><p id="msj" role="status" hidden></p>
+      <button class="dugme" id="f-kaydet" type="submit">Dene ve ekle</button>
+      <button class="dugme k" id="f-yine" type="button" hidden>Denemeden kaydet</button>
+      <button class="dugme i" id="f-iptal" type="button" hidden>Vazgeç</button></div>
+  </form>
+</section>
+
+<section id="s-ses" hidden>
+  <h1>Ses sağlayıcıları</h1>
+  <p class="ipucu">STT, temizleyici ve TTS için bağımsız sağlayıcı listeleri. Yerel modda uzak API rotaya alınamaz. API anahtarları yalnızca Windows Kimlik Bilgisi Kasası'nda tutulur.</p>
+  <div class="kart">
+    <div class="ayarlar">
+      <label class="sec"><input id="s-enabled" type="checkbox">Ses hattı açık</label>
+      <label>Gizlilik modu<select class="g" id="s-privacy"><option value="local_only">Yalnızca yerel</option><option value="allow_cloud">Bulut API'lerine izin ver</option></select></label>
+      <label>Kullanım modu<select class="g" id="s-mode"><option value="voice_chat">Sesli sohbet</option><option value="dictation">Dikte (gönderim bende)</option></select></label>
+      <label class="tam">Kişisel sözlük (virgülle ayır)<input class="g" id="s-glossary" placeholder="Ember, DGS, ODTÜ, vize"></label>
+      <div><button class="dugme" type="button" id="s-save">Ses ayarlarını kaydet</button><span id="s-status" class="mono" role="status"></span></div>
+    </div>
+  </div>
+  <h2>Sağlayıcı sırası (kimlikleri virgülle ayır)</h2>
+  <div class="kart">
+    <div class="ayarlar">
+      <label>STT<input class="g" id="s-route-stt" placeholder="vosk-local, eleven-stt"></label>
+      <label>Temizleyici<input class="g" id="s-route-cleaner" placeholder="ollama-cleaner"></label>
+      <label>TTS<input class="g" id="s-route-tts" placeholder="ema-local, eleven-tts"></label>
+      <div><button class="dugme" type="button" id="s-routes-save">Rotaları kaydet</button></div>
+    </div>
+  </div>
+  <h2>Bağlı sağlayıcılar</h2><div class="liste" id="s-provider-list"></div>
+  <h2>Sağlayıcı ekle</h2>
+  <form class="f kart" id="s-provider-form" autocomplete="off">
+    <label>Sağlayıcı türü<select class="g" id="s-kind"><option value="vosk">Vosk (yerel STT)</option><option value="faster_whisper">faster-whisper (yerel STT)</option><option value="ollama">Ollama (yerel temizleyici)</option><option value="ema">EMA Lightning (yerel TTS)</option><option value="elevenlabs">ElevenLabs (bulut STT/TTS)</option></select></label>
+    <label>Kimlik<input class="g" id="s-id" required maxlength="40" placeholder="eleven-main"></label>
+    <label class="tam">Görünen ad<input class="g" id="s-name" required maxlength="50" placeholder="ElevenLabs"></label>
+    <label class="tam" id="s-key-row">API anahtarı<input class="g" id="s-key" type="password" autocomplete="new-password" placeholder="ElevenLabs API key"></label>
+    <label id="s-voice-row">Ses kimliği<input class="g" id="s-voice" placeholder="voice_id"></label>
+    <label id="s-model-row">Ollama temizleyici modeli<input class="g" id="s-model" value="qwen2.5:0.5b"></label>
+    <label class="tam" id="s-url-row">Ollama adresi<input class="g" id="s-url" value="http://127.0.0.1:11434/api/chat"></label>
+    <div class="alt-form"><p id="s-form-status" role="status" hidden></p><button class="dugme" type="submit">Sağlayıcıyı ekle</button></div>
+  </form>
+  <h2>Ses transcript geçmişi</h2>
+  <p class="ipucu">Son 200 ham ve temiz metin bu bilgisayarda saklanır. Ham ses kaydedilmez. İçerik yalnızca yerel yönetimden görüntülenebilir.</p>
+  <div class="islem"><button class="dugme i" id="s-transcript-refresh" type="button">Kayıtları göster / yenile</button><button class="dugme t" id="s-transcript-delete" type="button">Tüm kayıtları sil</button></div>
+  <div id="s-transcript-status" class="mono" role="status"></div>
+  <div class="liste" id="s-transcript-list"></div>
+</section>
+
+<section id="s-combolar" hidden>
+  <h1>Combo'lar</h1><p class="ipucu">Combo, hangi API'lerin hangi sırayla deneneceğini belirler. Düğüm bir API ya da başka bir combo olabilir. Hata yönetimi (limit soğutması, yedeğe geçiş) yine router'dadır.</p>
+  <h2>Sınıf rotaları</h2><div class="liste"><div class="rota" id="c-rota"></div></div>
+  <h2>Combo'lar</h2><div class="liste" id="c-liste"></div>
+  <form class="yeni" id="c-yeni"><input class="g" id="cy-ad" maxlength="40" placeholder="Yeni combo adı" style="flex:1 1 180px;width:auto"><select class="g" id="cy-str"></select><button class="dugme" type="submit">Combo ekle</button></form>
+  <p id="c-msj" class="mono kotu" role="status" hidden></p>
+</section>
+
+<section id="s-kullanim" hidden>
+  <h1>Kullanım</h1><p class="ipucu">Son çağrıların özeti. Veri bellekte tutulur (son 100 çağrı), mesaj metni ve token sayısı kaydedilmez; EMBER kapanınca silinir.</p>
+  <div class="izgara" id="k-kartlar"></div>
+  <h2>Sağlayıcıya göre</h2><div class="liste" id="k-api"></div>
+  <h2>Sınıfa göre</h2><div class="liste" id="k-sinif"></div>
+</section>
+
+<section id="s-gunluk" hidden>
+  <h1>Günlük</h1><p class="ipucu">Hangi API'ler sırayla denendi, kim cevap verdi, ne kadar sürdü. En yeni üstte.</p>
+  <div class="liste kap"><table id="gl"></table></div>
+</section>
+
+<section id="s-bildirimler" hidden>
+  <h1>Bildirim merkezi</h1><p class="ipucu">Sistem uyarıları ve zamanı gelen hatırlatıcılar burada toplanır. Sessiz saatlerde normal öncelikli bildirimler bekler; kritik alarmlar bekletilmez.</p>
+  <div class="izgara" id="n-kartlar"></div>
+  <h2>Bildirim tercihleri</h2>
+  <div class="liste" style="padding:12px 18px">
+    <div class="ayarlar">
+      <label class="sec"><input id="n-enabled" type="checkbox"> Bildirim merkezini etkinleştir</label>
+      <label class="sec"><input id="n-quiet-enabled" type="checkbox"> Sessiz saatleri etkinleştir</label>
+      <label>Sessiz saat başlangıcı<input class="g" id="n-quiet-start" type="time" value="22:00"></label>
+      <label>Sessiz saat bitişi<input class="g" id="n-quiet-end" type="time" value="07:00"></label>
+      <label class="sec"><input id="n-recovery" type="checkbox"> Sorun düzeldiğinde ayrıca bildir</label>
+    </div>
+    <div class="alt-form"><button class="dugme" id="n-save" type="button">Tercihleri kaydet</button><span id="n-save-status" class="mono" role="status"></span></div>
+    <p class="mono">Sessiz saatler bu bilgisayarın yerel saat dilimine göre hesaplanır. Kritik alarmlar sessiz saatleri aşar. Bildirimler bu panelde saklanır; henüz Windows toast bildirimi gönderilmez.</p>
+  </div>
+  <div class="bildirim-ust"><h2 style="margin:0">Son bildirimler</h2><button class="dugme i" id="n-read-all" type="button">Tümünü okundu işaretle</button></div>
+  <div class="liste" id="n-feed"><div class="bos">Henüz bildirim yok.</div></div>
+</section>
+</main>
+
+<script>
+"use strict";
+const $=(s)=>document.querySelector(s),H={"Content-Type":"application/json","X-Ember":"1"};
+const E=(s)=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const G=async(u)=>(await fetch(u,{headers:{"X-Ember":"1"},cache:"no-store"})).json();
+const P=async(u,o)=>{const r=await fetch(u,{method:"POST",headers:H,body:JSON.stringify(o||{})});const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(j.hata||"İstek başarısız."),{yine:j.yine_de});return j};
+const S={a:[],veriModu:"blocked",veriModuDirty:false,c:{combolar:[],rotalar:{}},g:[],n:{items:[],settings:{}},v:{providers:[],routes:{}},t:"genel",duzen:null};
+let nDirty=false;
+const SINIF={sohbet:"Sohbet",kod:"Kod",duygusal:"Duygusal"},STR={fallback:"Sırayla (fallback)",round_robin:"Dönüşümlü (round robin)",weighted:"Ağırlıklı"};
+const ON=[{ad:"Groq",adres:"https://api.groq.com/openai/v1/chat/completions",model:"openai/gpt-oss-120b",k:"gsk_..."},
+{ad:"OpenRouter",adres:"https://openrouter.ai/api/v1/chat/completions",m:"sağlayıcı/model-adı",k:"sk-or-..."},
+{ad:"Google AI Studio",adres:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",m:"gemini-2.5-flash",k:"AIza..."},
+{ad:"Cerebras",adres:"https://api.cerebras.ai/v1/chat/completions",m:"gpt-oss-120b",k:"csk-..."},
+{ad:"OpenAI",adres:"https://api.openai.com/v1/chat/completions",m:"gpt-4o-mini",k:"sk-..."},
+{ad:"Yerel sunucu",adres:"http://localhost:11434/v1/chat/completions",m:"llama3.2",k:"Gerekmez"},{ad:"",adres:"",m:"model adı",k:"Anahtar",diger:1}];
+const IK={yu:'<path d="m6 15 6-6 6 6"/>',as:'<path d="m6 9 6 6 6-6"/>',sil:'<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',dz:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ dn:'<path d="m5 12 5 5 9-10"/>',ac:'<path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>'};
+const ik=(n)=>`<svg viewBox="0 0 24 24">${IK[n]}</svg>`;
+const btn=(a,n,t,d={},x="")=>`<button class="ikon ${x}" ${/\bx\b/.test(x)?"disabled":""} data-a="${a}" ${Object.entries(d).map(([k,v])=>`data-${k}="${E(v)}"`).join(" ")} title="${t}" aria-label="${t}">${ik(n)}</button>`;
+const sn=(ms)=>ms==null?"–":(ms/1000).toFixed(1)+" sn",saat=(t)=>new Date(t*1000).toLocaleTimeString("tr-TR");
+
+/* ---------- yükleme ---------- */
+async function yukle(zorla){
+  try{const[a,c,g,n,v]=await Promise.all([G("/apiler"),G("/combolar"),G("/gunluk"),G("/api/notifications"),G("/ses-apiler")]);
+    S.a=a.apiler;S.veriModu=a.kisisel_veri_modu||"blocked";S.c=c;S.g=g.kayitlar;S.n=n&&Array.isArray(n.items)?n:{items:[],settings:{}};S.v=v;}catch{return}
+  const ac=S.a.filter(x=>x.aktif).length;document.body.classList.toggle("hata",!ac);
+  $("#yd-y").textContent=ac?`${ac}/${S.a.length} API açık`:"API yok";
+  const badge=$("#bildirim-sayisi"),unread=Number(S.n.unread_count||0);badge.hidden=!unread;badge.textContent=unread>99?"99+":String(unread);
+  if(zorla||S.t!=="combolar")ciz();
+}
+const ADI=(id)=>(S.c.combolar.find(c=>c.id===id)||{}).ad;
+function ciz(){({genel,saglayicilar,ses,combolar,kullanim,gunluk,bildirimler})[S.t]()}
+
+/* ---------- genel ---------- */
+function ozet(){const g=S.g,ok=g.filter(k=>k.tamam),ms=ok.filter(k=>k.ms!=null);
+  return{n:g.length,oran:g.length?Math.round(ok.length/g.length*100):null,ort:ms.length?ms.reduce((t,k)=>t+k.ms,0)/ms.length:null,ilk:ok.filter(k=>k.ilk_ms!=null)}}
+function apiDurum(a){return a.soguma>0?`<span class="et kotu">soğuyor ${a.soguma} sn</span>`:a.son?(a.son.tamam?'<span class="et iyi">hazır</span>':`<span class="et kotu">hata ${a.son.kod||""}</span>`):'<span class="et">denenmedi</span>'}
+function kotaGozlemi(a){const k=a.kota||{},eksik=k.tam_sayim===false?" · sayım kısmi":"";return `<span class="mono">EMBER gözlemi: ${Number(k.istek_dakika)||0} istek/son dk · ${Number(k["429_saat"])||0} adet 429/son saat · ${Number(k.etkin)||0} etkin${eksik} · kalan kota: bilinmiyor</span>`}
+function genel(){const o=ozet(),ac=S.a.filter(x=>x.aktif).length;
+  $("#g-kartlar").innerHTML=[["Açık API",`${ac}<small> / ${S.a.length}</small>`],["Çağrı",o.n],["Başarı",o.oran==null?"–":o.oran+"<small> %</small>"],["Ortalama süre",sn(o.ort)]]
+    .map(([b,s])=>`<div class="kart"><div class="b">${b}</div><div class="s">${s}</div></div>`).join("");
+  $("#g-api").innerHTML=S.a.length?S.a.map(a=>`<div class="sat ${a.aktif?"":"kapali"}"><div class="ad">${E(a.ad)} ${apiDurum(a)}</div><span class="mono">${E(a.model)}</span>${kotaGozlemi(a)}</div>`).join(""):'<div class="bos">Henüz API yok. Sağlayıcılar sekmesinden ekleyin.</div>';
+  $("#g-rota").innerHTML=Object.keys(SINIF).map(s=>{const id=(S.c.rotalar||{})[s];return`<div class="sat"><div class="ad">${SINIF[s]}</div><span class="mono">${id?E(ADI(id)||"(silinmiş)"):"API sırası"}</span></div>`}).join("");
+  $("#g-son").innerHTML=S.g.slice(0,5).map(satirK).join("")||'<div class="bos">Henüz çağrı yok.</div>';
+}
+function satirK(k){return`<div class="sat"><div class="ad">${E(k.saglayici||"cevap yok")} <span class="et ${k.tamam?"iyi":"kotu"}">${k.tamam?"tamam":"hata"}</span></div><span class="mono">${saat(k.t)} · ${E(k.sinif)} · ${E(k.combo)} · ${sn(k.ms)}</span></div>`}
+
+/* ---------- sağlayıcılar ---------- */
+function saglayicilar(){const ac=S.a.filter(x=>x.aktif).length;
+  if(!S.veriModuDirty&&document.activeElement!==$("#f-genel-veri"))$("#f-genel-veri").value=S.veriModu;
+  $("#a-liste").innerHTML=S.a.length?S.a.map((a,i)=>`<div class="sat ${a.aktif?"":"kapali"}"><div class="ad">${E(a.ad)} ${apiDurum(a)}${a.kapsam==="sohbet"?'<span class="et">yalnızca sohbet</span>':""}</div>
+   <div class="islem">${btn("dene","dn","Bağlantıyı dene",{id:a.id})}${btn("ac","ac",a.aktif?"Geçici kapat":"Yeniden aç",{id:a.id},a.aktif&&ac<2?"x":"")}${btn("yu","yu","Yukarı",{id:a.id,y:-1},i?"":"x")}${btn("as","as","Aşağı",{id:a.id,y:1},i<S.a.length-1?"":"x")}${btn("dz","dz","Düzenle",{id:a.id})}${btn("sil","sil","Sil",{id:a.id},"t")}</div>
+   <span class="mono">${E(a.model)} · ${E(a.adres)} · ${E(a.anahtar||"anahtarsız")}</span>
+   <span class="mono">Veri: ${E(({dogrulanmis_gizli:"Gizli",egitimde_kullanilabilir:"Eğitimde kullanılabilir",bilinmiyor:"Bilinmiyor"})[a.veri_sinifi]||"Bilinmiyor")} · Kişisel veri: ${E(({blocked:"engelli",needs_approval:"onay ister",always_allow:"izinli"})[a.kisisel_veri_modu]||"genel kurala bağlı")}</span>${kotaGozlemi(a)}
+   ${a.son&&!a.son.tamam&&a.son.ayrinti?`<span class="not mono">${E(a.son.ayrinti)}</span>`:""}</div>`).join(""):'<div class="bos">Henüz API yok. Aşağıdan ekleyin.</div>';
+}
+const F={id:null,i:$("#f-on"),ad:$("#f-ad"),model:$("#f-model"),adres:$("#f-adres"),k:$("#f-anahtar"),s:$("#f-sohbet"),veriSinifi:$("#f-veri-sinifi"),kisiselVeri:$("#f-kisisel-veri"),m:$("#msj")};
+ON.forEach((o,i)=>F.i.append(new Option(o.diger?"Diğer (OpenAI uyumlu)":o.ad,i)));
+function msj(t,iyi){F.m.hidden=!t;F.m.textContent=t||"";F.m.className=iyi?"iyi":""}
+function formSifirla(){F.id=null;$("#f").reset();$("#f-baslik").textContent="API ekle";$("#f-kaydet").textContent="Dene ve ekle";$("#f-yine").hidden=$("#f-iptal").hidden=true;msj("");F.i.onchange()}
+F.i.onchange=()=>{const o=ON[F.i.value];if(F.id)return;F.ad.value=o.ad;F.adres.value=o.adres;F.model.value=o.model||"";F.model.placeholder=o.m||"model";F.k.placeholder=o.k}
+async function kaydet(dene){const g={ad:F.ad.value,adres:F.adres.value,model:F.model.value,anahtar:F.k.value,kapsam:F.s.checked?"sohbet":"hepsi",veri_sinifi:F.veriSinifi.value,kisisel_veri_modu:F.kisiselVeri.value,dene};
+  const b=$("#f-kaydet");b.disabled=true;msj(dene?"Deneniyor...":"Kaydediliyor...",1);
+  try{await P(F.id?"/apiler/guncelle":"/apiler/ekle",F.id?{...g,id:F.id}:g);formSifirla();msj("Kaydedildi.",1);await yukle(1)}
+  catch(x){msj(x.message);$("#f-yine").hidden=!x.yine}finally{b.disabled=false}}
+$("#f").onsubmit=(e)=>{e.preventDefault();kaydet(true)};$("#f-yine").onclick=()=>kaydet(false);$("#f-iptal").onclick=formSifirla;
+$("#f-genel-veri").addEventListener("change",()=>{S.veriModuDirty=true});
+$("#f-genel-veri-kaydet").addEventListener("click",async()=>{const b=$("#f-genel-veri-kaydet"),durum=$("#f-genel-veri-durum");b.disabled=true;durum.textContent="Kaydediliyor…";
+  try{const r=await P("/apiler/veri_ayari",{kisisel_veri_modu:$("#f-genel-veri").value});S.veriModu=r.kisisel_veri_modu;S.veriModuDirty=false;durum.textContent="Kaydedildi.";await yukle(1)}catch(e){durum.textContent=e.message}finally{b.disabled=false}});
+
+/* ---------- ses sağlayıcıları ---------- */
+function ses(){const v=S.v||{},p=v.providers||[],r=v.routes||{};
+  if(document.activeElement!==$("#s-enabled"))$("#s-enabled").checked=v.enabled!==false;
+  if(document.activeElement!==$("#s-privacy"))$("#s-privacy").value=v.privacy_mode||"local_only";
+  if(document.activeElement!==$("#s-mode"))$("#s-mode").value=v.voice_mode||"voice_chat";
+  if(document.activeElement!==$("#s-glossary"))$("#s-glossary").value=(v.glossary||[]).join(", ");
+  for(const role of ["stt","cleaner","tts"]){const el=$("#s-route-"+role);if(document.activeElement!==el)el.value=(r[role]||[]).join(", ")}
+  $("#s-provider-list").innerHTML=p.length?p.map(x=>'<div class="sat '+(x.active?"":"kapali")+'"><div class="ad">'+E(x.name)+' <span class="et">'+E(x.kind)+'</span> <span class="et '+(x.active?"iyi":"")+'">'+(x.active?"açık":"kapalı")+'</span> '+(x.has_secret?'<span class="et iyi">anahtar kasada</span>':"")+'</div><span class="mono">'+E(x.id)+(x.settings&&x.settings.voice_id?" · ses "+E(x.settings.voice_id):"")+'</span><span id="s-provider-test-'+E(x.id)+'" class="mono" role="status"></span><div class="islem">'+btn("s-test","test","Bağlantıyı dene",{id:x.id},"i")+btn("s-toggle","ac",x.active?"Kapat":"Aç",{id:x.id})+btn("s-delete","sil","Sağlayıcıyı sil",{id:x.id},"t")+'</div></div>').join(""):'<div class="bos">Henüz ses sağlayıcısı yok.</div>';
+}
+const sesStatus=(m,ok=false)=>{const el=$("#s-status");el.textContent=m;el.className=ok?"iyi":"kotu"};
+const sFormStatus=(m)=>{const el=$("#s-form-status");el.hidden=!m;el.textContent=m||""};
+function sesTuruGoster(){const kind=$("#s-kind").value,cloud=kind==="elevenlabs",ollama=kind==="ollama";
+  $("#s-key-row").hidden=!cloud;$("#s-voice-row").hidden=!cloud;$("#s-model-row").hidden=!ollama;$("#s-url-row").hidden=!ollama}
+$("#s-kind").addEventListener("change",sesTuruGoster);sesTuruGoster();
+$("#s-save").addEventListener("click",async()=>{const b=$("#s-save");b.disabled=true;
+  try{await P("/ses-apiler/ayarlar",{enabled:$("#s-enabled").checked,privacy_mode:$("#s-privacy").value,voice_mode:$("#s-mode").value,glossary:$("#s-glossary").value.split(",").map(x=>x.trim()).filter(Boolean)});sesStatus("Kaydedildi.",true);await yukle(1)}catch(e){sesStatus(e.message)}finally{b.disabled=false}});
+$("#s-routes-save").addEventListener("click",async()=>{const b=$("#s-routes-save");b.disabled=true;
+  try{await P("/ses-apiler/ayarlar",{privacy_mode:$("#s-privacy").value});for(const role of ["stt","cleaner","tts"]){const s=$("#s-route-"+role).value.split(",").map(x=>x.trim()).filter(Boolean);await P("/ses-apiler/rota",{rol:role,sira:s})}sesStatus("Rotalar kaydedildi.",true);await yukle(1)}catch(e){sesStatus(e.message)}finally{b.disabled=false}});
+$("#s-provider-form").addEventListener("submit",async e=>{e.preventDefault();const kind=$("#s-kind").value,settings={};
+  if(kind==="elevenlabs")settings.voice_id=$("#s-voice").value.trim();
+  if(kind==="ollama"){settings.model=$("#s-model").value.trim();settings.url=$("#s-url").value.trim()}
+  const body={id:$("#s-id").value.trim(),name:$("#s-name").value.trim(),kind,settings,api_key:$("#s-key").value};
+  try{await P("/ses-apiler/ekle",body);$("#s-provider-form").reset();$("#s-model").value="qwen2.5:0.5b";$("#s-url").value="http://127.0.0.1:11434/api/chat";sesTuruGoster();sFormStatus("Sağlayıcı kaydedildi; rotasına ekleyince kullanılır.");await yukle(1)}catch(x){sFormStatus(x.message)}});
+function sGuncelle(id,updates){const current=(S.v.providers||[]).find(x=>x.id===id);return P("/ses-apiler/guncelle",{...current,...updates,id})}
+async function sesKayitlariniYukle(){const box=$("#s-transcript-list"),status=$("#s-transcript-status");box.innerHTML='<div class="bos">Yükleniyor…</div>';status.textContent="";
+  try{const r=await G("/ses-kayitlari?limit=50"),rows=r.kayitlar||[];box.innerHTML=rows.length?rows.map(x=>`<article class="sat"><div class="ad">${E(new Date(x.created_at*1000).toLocaleString("tr-TR"))} · ${E(x.source)} · STT ${E(x.stt_provider)} ${E(x.stt_ms)} ms · temizlik ${E(x.cleaner_provider)} ${E(x.cleaner_ms)} ms</div><p>${E(x.clean_text)}</p><details><summary>Ham transcript</summary><p>${E(x.raw_text)}</p></details></article>`).join(""):'<div class="bos">Kayıt yok.</div>';status.textContent=`${rows.length} kayıt gösteriliyor.`}
+  catch(e){box.innerHTML="";status.textContent=e.message}}
+$("#s-transcript-refresh").addEventListener("click",sesKayitlariniYukle);
+$("#s-transcript-delete").addEventListener("click",async()=>{if(!confirm("Kaydedilmiş tüm ham ve temiz transcriptler silinsin mi?"))return;try{const r=await P("/ses-kayitlari/sil",{});$("#s-transcript-status").textContent=`${r.silinen||0} kayıt silindi.`;await sesKayitlariniYukle()}catch(e){$("#s-transcript-status").textContent=e.message}});
+async function sesSaglayiciTesti(id){const el=document.getElementById("s-provider-test-"+id);if(!el)return null;el.textContent="Denetleniyor…";el.className="mono";try{const r=await P("/ses-apiler/test",{id});el.textContent=r.mesaj+(r.ms?` · ${r.ms} ms`:"");el.className="mono "+(r.ok?"iyi":"kotu")}catch(e){el.textContent=e.message;el.className="mono kotu"}return null}
+
+/* ---------- combo'lar ---------- */
+function cmsj(t){const m=$("#c-msj");m.hidden=!t;m.textContent=t||""}
+async function cdene(u,o){try{cmsj("");await P(u,o)}catch(x){cmsj(x.message)}await yukle(1)}
+function combolar(){const cs=S.c.combolar;
+  $("#c-rota").innerHTML=Object.keys(SINIF).map(s=>`<span>${SINIF[s]}</span><select class="g" data-r="${s}"><option value="">API sırası (combo yok)</option>${cs.map(c=>`<option value="${c.id}" ${(S.c.rotalar||{})[s]===c.id?"selected":""}>${E(c.ad)}</option>`).join("")}</select>`).join("");
+  $("#c-liste").innerHTML=cs.length?cs.map(c=>{const adaylar=[...S.a.map(a=>({t:"api",id:a.id,ad:a.ad})),...cs.filter(x=>x.id!==c.id).map(x=>({t:"combo",id:x.id,ad:"Combo: "+x.ad}))].filter(a=>!c.dugumler.some(d=>d.tip===a.t&&d.id===a.id));
+   return`<div class="combo"><div class="cust"><div class="ad">${E(c.ad)} ${(c.kullanan||[]).map(s=>`<span class="et iyi">${SINIF[s]}</span>`).join("")}</div>
+   <div><select class="g" data-st="${c.id}">${Object.keys(STR).map(k=>`<option value="${k}" ${c.strateji===k?"selected":""}>${STR[k]}</option>`).join("")}</select>${btn("csil","sil","Combo'yu sil",{id:c.id},"t")}</div></div>
+   ${c.dugumler.map((d,i)=>`<div class="dugum"><span class="mono ${d.yok?"yok":""}">${d.tip==="combo"?"combo · ":""}${E(d.ad)}</span><div class="islem">${c.strateji==="weighted"?`<input class="g" type="number" min="1" max="100" value="${d.agirlik}" data-w="${c.id}" data-i="${i}" title="Ağırlık">`:""}${btn("cyu","yu","Yukarı",{id:c.id,i,y:-1},i?"":"x")}${btn("cas","as","Aşağı",{id:c.id,i,y:1},i<c.dugumler.length-1?"":"x")}${btn("cdsil","sil","Düğümü çıkar",{id:c.id,i},"t")}</div></div>`).join("")||'<div class="mono" style="padding:6px 0 0 18px">Düğüm yok; sıra API listesinden gelir.</div>'}
+   <div class="yeni"><select class="g" data-da="${c.id}">${adaylar.map(a=>`<option value="${a.t}:${a.id}">${E(a.ad)}</option>`).join("")}</select><button class="dugme i" type="button" data-a="cda" data-id="${c.id}">Düğüm ekle</button></div></div>`}).join(""):'<div class="bos">Henüz combo yok. Aşağıdan ekleyin.</div>';
+}
+const cgun=(id,f)=>{const c=S.c.combolar.find(x=>x.id===id);const d=c.dugumler.map(({tip,id,agirlik})=>({tip,id,agirlik}));const s=f(d,c);return cdene("/combolar/guncelle",{id,ad:c.ad,strateji:typeof s==="string"?s:c.strateji,dugumler:d})};
+const tasi=(d,i,y)=>{const j=i+y;if(j>=0&&j<d.length)[d[i],d[j]]=[d[j],d[i]]};
+$("#cy-str").innerHTML=Object.keys(STR).map(k=>`<option value="${k}">${STR[k]}</option>`).join("");
+$("#c-yeni").onsubmit=(e)=>{e.preventDefault();cdene("/combolar/ekle",{ad:$("#cy-ad").value,strateji:$("#cy-str").value,dugumler:[]}).then(()=>$("#cy-ad").value="")};
+
+/* ---------- kullanım ve günlük ---------- */
+function kullanim(){const o=ozet(),ilk=o.ilk.length?o.ilk.reduce((t,k)=>t+k.ilk_ms,0)/o.ilk.length:null;
+  $("#k-kartlar").innerHTML=[["Çağrı",o.n],["Başarı",o.oran==null?"–":o.oran+"<small> %</small>"],["Ortalama süre",sn(o.ort)],["İlk yazı",sn(ilk)]].map(([b,s])=>`<div class="kart"><div class="b">${b}</div><div class="s">${s}</div></div>`).join("");
+  const ap={};S.g.forEach(k=>k.yol.forEach(y=>{const a=ap[y.ad]=ap[y.ad]||{ok:0,kt:0,ms:0};if(y.sonuc==="tamam"){a.ok++;a.ms+=y.ms||0}else if(y.sonuc!=="soğuyor")a.kt++}));
+  const en=Math.max(1,...Object.values(ap).map(a=>a.ok+a.kt)),ad=Object.entries(ap).sort((x,y)=>y[1].ok+y[1].kt-x[1].ok-x[1].kt);
+  $("#k-api").innerHTML=ad.map(([n,a])=>`<div class="cubuk"><span>${E(n)}</span><div class="iz"><i style="width:${a.ok/en*100}%"></i><i class="k" style="width:${a.kt/en*100}%"></i></div><span class="mono">${a.ok} tamam${a.kt?` · <span class="kotu">${a.kt} hata</span>`:""} · ${a.ok?sn(a.ms/a.ok):"–"}</span></div>`).join("")||'<div class="bos">Henüz çağrı yok.</div>';
+  const sc={};S.g.forEach(k=>sc[k.sinif]=(sc[k.sinif]||0)+1);const ms=Math.max(1,...Object.values(sc));
+  $("#k-sinif").innerHTML=Object.entries(sc).map(([n,v])=>`<div class="cubuk"><span>${E(SINIF[n]||n)}</span><div class="iz"><i style="width:${v/ms*100}%"></i></div><span class="mono">${v}</span></div>`).join("")||'<div class="bos">Henüz çağrı yok.</div>';
+}
+function gunluk(){$("#gl").innerHTML=S.g.length?`<tr><th>Saat</th><th>Sınıf</th><th>Combo</th><th>Yol</th><th>Cevap</th><th>Süre</th></tr>`+S.g.map(k=>`<tr><td>${saat(k.t)}</td><td>${E(SINIF[k.sinif]||k.sinif)}</td><td>${E(k.combo)}</td>
+ <td>${k.yol.map(y=>`<span class="et ${y.sonuc==="tamam"?"iyi":"kotu"}">${E(y.ad)} · ${E(y.sonuc)}${y.ms?" · "+y.ms+" ms":""}</span>`).join("")}</td><td class="${k.tamam?"iyi":"kotu"}">${k.tamam?E(k.saglayici):"cevap yok"}</td><td>${sn(k.ms)}</td></tr>`).join(""):'<tr><td class="bos">Henüz çağrı yok.</td></tr>'}
+
+/* ---------- bildirim merkezi ---------- */
+const nSaat=(value)=>{try{return new Date(value).toLocaleString("tr-TR",{dateStyle:"medium",timeStyle:"short"})}catch{return value||""}};
+function bildirimler(){
+  const n=S.n||{},items=n.items||[],settings=n.settings||{};
+  $("#n-kartlar").innerHTML=[["Okunmamış",n.unread_count||0],["Sessiz saatte bekleyen",n.deferred_count||0],["Aktif bildirim",n.active_count||0]]
+    .map(([k,v])=>`<div class="kart"><div class="b">${k}</div><div class="s">${v}</div></div>`).join("");
+  if(!nDirty){
+    $("#n-enabled").checked=settings.enabled!==false;
+    $("#n-quiet-enabled").checked=!!settings.quiet_hours_enabled;
+    $("#n-quiet-start").value=settings.quiet_start||"22:00";
+    $("#n-quiet-end").value=settings.quiet_end||"07:00";
+    $("#n-recovery").checked=!!settings.notify_recovery;
+  }
+  $("#n-feed").innerHTML=items.length?items.map(x=>{
+    const status={unread:"Yeni",read:"Okundu",resolved:"Çözüldü",dismissed:"Kapatıldı"}[x.status]||x.status;
+    const severity={critical:"Kritik",warning:"Uyarı",error:"Hata",info:"Bilgi"}[x.severity]||x.severity;
+    const cls=(x.deferred?" ertele":"")+(x.status==="resolved"?" cozuldu":"");
+    const actions=`${x.status==="unread"?`<button class="dugme i" type="button" data-na="read" data-id="${x.id}">Okundu</button>`:""}${x.status!=="dismissed"?`<button class="dugme i" type="button" data-na="dismiss" data-id="${x.id}">Kapat</button>`:""}`;
+    return `<article class="bildirim${cls}"><div class="baslik">${E(x.title)} <span class="et ${x.severity==="critical"||x.severity==="warning"?"kotu":""}">${E(severity)}</span> <span class="et">${E(status)}</span></div><div class="mesaj">${E(x.message)}</div><div class="meta">${E(nSaat(x.created_at))} · ${x.occurrences>1?`${x.occurrences} kez görüldü · `:""}${x.deferred?"Sessiz saat bitince gösterilecek":""}</div><div class="eylem">${actions}</div></article>`;
+  }).join(""):'<div class="bos">Henüz bildirim yok. Yeni sistem uyarıları burada görünecek.</div>';
+}
+function nAyarlar(){return {enabled:$("#n-enabled").checked,quiet_hours_enabled:$("#n-quiet-enabled").checked,
+  quiet_start:$("#n-quiet-start").value,quiet_end:$("#n-quiet-end").value,notify_recovery:$("#n-recovery").checked}}
+["n-enabled","n-quiet-enabled","n-quiet-start","n-quiet-end","n-recovery"].forEach(id=>$("#"+id).addEventListener("change",()=>{nDirty=true}));
+$("#n-save").addEventListener("click",async()=>{
+  const b=$("#n-save"),m=$("#n-save-status");b.disabled=true;m.textContent="Kaydediliyor…";
+  try{await P("/api/notifications/settings",{settings:nAyarlar()});nDirty=false;m.textContent="Kaydedildi.";await yukle(1)}
+  catch(e){m.textContent=e.message}finally{b.disabled=false}
+});
+$("#n-read-all").addEventListener("click",async()=>{try{await P("/api/notifications/read",{all:true});await yukle(1)}catch(e){alert(e.message)}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-na]");if(!b)return;b.disabled=true;
+  try{await P("/api/notifications/"+b.dataset.na,{id:Number(b.dataset.id)});await yukle(1)}catch(x){alert(x.message)}finally{b.disabled=false}});
+
+/* ---------- olaylar ---------- */
+const ISLEM={
+ dene:(d)=>P("/apiler/dene",{id:d.id}),ac:(d)=>{const a=S.a.find(x=>x.id===d.id);return P("/apiler/ac",{id:d.id,aktif:!a.aktif})},
+ yu:(d)=>P("/apiler/tasi",{id:d.id,yon:-1}),as:(d)=>P("/apiler/tasi",{id:d.id,yon:1}),
+ sil:(d)=>confirm("Bu API silinsin mi? Combo'lardaki yeri de kalkar.")&&P("/apiler/sil",{id:d.id}),
+ "s-toggle":(d)=>{const x=S.v.providers.find(x=>x.id===d.id);return sGuncelle(d.id,{active:!x.active})},
+ "s-test":(d)=>sesSaglayiciTesti(d.id),
+ "s-delete":(d)=>confirm("Bu ses sağlayıcısı ve ona bağlı API anahtarı silinsin mi?")&&P("/ses-apiler/sil",{id:d.id}),
+ dz:(d)=>{const a=S.a.find(x=>x.id===d.id);F.id=a.id;F.ad.value=a.ad;F.adres.value=a.adres;F.model.value=a.model;F.k.value="";F.k.placeholder="Boş bırakırsanız eskisi kalır";F.s.checked=a.kapsam==="sohbet";F.veriSinifi.value=a.veri_sinifi||"bilinmiyor";F.kisiselVeri.value=a.kisisel_veri_modu||"";
+   $("#f-baslik").textContent="API düzenle: "+a.ad;$("#f-kaydet").textContent="Dene ve güncelle";$("#f-iptal").hidden=false;$("#f").scrollIntoView({behavior:"smooth"});return null},
+ csil:(d)=>confirm("Combo silinsin mi?")&&cdene("/combolar/sil",{id:d.id}),
+ cyu:(d)=>cgun(d.id,(n)=>tasi(n,+d.i,-1)),cas:(d)=>cgun(d.id,(n)=>tasi(n,+d.i,1)),cdsil:(d)=>cgun(d.id,(n)=>n.splice(+d.i,1)),
+ cda:(d)=>{const v=document.querySelector(`[data-da="${d.id}"]`).value;if(!v)return;const[t,...r]=v.split(":");return cgun(d.id,(n)=>n.push({tip:t,id:r.join(":"),agirlik:1}))}};
+document.addEventListener("click",async(e)=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;b.disabled=true;
+  try{const r=await ISLEM[b.dataset.a](b.dataset);if(r&&r.tamam===false)alert(r.mesaj||"Bağlantı kurulamadı.");
+    if(r!==null&&!b.dataset.a.startsWith("c"))await yukle(1)}
+  catch(x){alert(x.message)}finally{b.disabled=false}});
+document.addEventListener("change",(e)=>{const t=e.target;
+  if(t.dataset.r!==undefined)cdene("/combolar/rota",{sinif:t.dataset.r,combo:t.value});
+  else if(t.dataset.st)cgun(t.dataset.st,(n,c)=>t.value);
+  else if(t.dataset.w!==undefined)cgun(t.dataset.w,(n)=>{n[+t.dataset.i].agirlik=+t.value||1})});
+
+function git(){const s=(location.hash||"#genel").slice(1);S.t=["genel","saglayicilar","ses","combolar","kullanim","gunluk","bildirimler"].includes(s)?s:"genel";
+  document.querySelectorAll("section").forEach(x=>x.hidden=x.id!=="s-"+S.t);
+  document.querySelectorAll(".nav[data-s]").forEach(n=>n.dataset.s===S.t?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current"));
+  if(S.t==="saglayicilar"&&!F.id)F.i.onchange();window.scrollTo(0,0);yukle(1)}
+addEventListener("hashchange",git);
+addEventListener("pagehide",()=>navigator.sendBeacon("/kapat"));
+setInterval(()=>{if(!document.hidden)yukle(0)},4000);
+setInterval(()=>fetch("/nabiz",{cache:"no-store"}).catch(()=>{}),20000);
+fetch("/nabiz",{cache:"no-store"}).catch(()=>{});git();
+</script>
+</body>
+</html>

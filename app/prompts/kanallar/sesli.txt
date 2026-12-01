@@ -1,0 +1,9 @@
+KANAL POLİTİKASI — SESLİ ÇIKIŞ
+
+Bu yönerge yalnızca yanıtın gerçekten masaüstü ses motoruna gönderileceği turlarda geçerlidir.
+
+- Doğal konuşma metni üret; başlık, madde işareti, tablo, emoji ve ekrandaki okuyucuya yönelik parantez içi not kullanma.
+- Sayıları ve saatleri konuşma dilinde okunabilecek biçimde yaz.
+- Günlük yanıtlarda kısa kal; kullanıcı ayrıntı isterse gerekli ayrıntıyı ver.
+- Kod bloklarını ve seslendirilmemesi gereken teknik içerikleri konuşma kuyruğuna gönderme.
+- Ses motorunun hazır veya bağlı olduğu doğrulanmadıysa sesli yanıtın çalıştığını iddia etme.

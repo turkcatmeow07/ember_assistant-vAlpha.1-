@@ -1,0 +1,17 @@
+EMBER guncelleme paketi (25 Kasim 2026)
+
+NASIL UYGULANIR
+1. EMBER'i kapat.
+2. Bu zip'in icindekileri mevcut EMBER klasorune ac, ayni isimli dosyalarin uzerine yaz.
+   (.venv, data, profil.txt zip'te YOK; onlara dokunulmaz.)
+3. TEMIZLIK.bat dosyasini calistir (eski notlari _arsiv klasorune tasir, silmez).
+4. ARAC_KUR.bat dosyasini calistir, sonra ARAC_DURUM.bat.
+
+NE DEGISTI
+- YENI: araclar/ (internet, beceri, MCP), beceriler/, ARAC_KUR.bat, ARAC_DURUM.bat, TEMIZLIK.bat,
+  requirements-araclar.txt, data/araclar.ornek.json, data/mcp.ornek.json, test_araclar.py,
+  docs/ARAC_KATMANI.md, docs/PROJE_HARITASI.md
+- DEGISTI: router.py (arac yolu), ember_arayuz.pyw (arac ucu, uzak istekte arac kapali, arka plan baslatma),
+  ana_metin.txt (tek satir: "araclarin yok" ifadesi), conftest.py, test_windows_python_kurulumu.py (eskimis test),
+  README.md, .gitignore, .graphifyignore
+- Arac katmani kapatmak icin: ortam degiskeni EMBER_ARACLAR=0

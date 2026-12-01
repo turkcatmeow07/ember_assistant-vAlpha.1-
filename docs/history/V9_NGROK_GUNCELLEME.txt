@@ -1,0 +1,10 @@
+EMBER v9 - NGROK YOL DÜZELTMESİ
+
+1. EMBER ve açık CMD/ngrok pencerelerini kapat.
+2. Bu ZIP içindekileri mevcut EMBER proje klasörüne çıkart.
+3. NGROK_BASLAT.bat ve ngrok_tunel_baslat.py üzerine yaz/ekle.
+4. CMD'de proje klasörüne geçip NGROK_BASLAT.bat çalıştır.
+5. Yeni başlatıcı ngrok.exe yolunu PATH üzerinden; ngrok.yml yolunu `ngrok config check` çıktısından bulur.
+6. Ekranda çıkan hata metnini paylaş; authtoken, ngrok_erisim.txt veya ngrok_ember.yml içeriğini paylaşma.
+
+Not: `where ngrok` WindowsApps yolunu gösteriyorsa CLI zaten bulunuyordur; bu yolu ngrok.yml dosyasına ekleme.

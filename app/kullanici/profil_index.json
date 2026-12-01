@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "id": "ad_tercihi",
+      "file": "ad_tercihi.md",
+      "visibility": "always",
+      "description": "Tercih edilen ad ve hitap biçimi"
+    },
+    {
+      "id": "iletisim_tercihleri",
+      "file": "iletisim_tercihleri.md",
+      "visibility": "always",
+      "description": "Kullanıcının iletişim, ton ve planlama tercihleri"
+    },
+    {
+      "id": "kimlik_detaylari",
+      "file": "kimlik_detaylari.md",
+      "visibility": "explicit",
+      "keywords": [
+        "tam ad",
+        "resmi belge",
+        "resmî belge",
+        "form",
+        "kimlik",
+        "dogum",
+        "doğum",
+        "nerede yas",
+        "nerede yaşı",
+        "ikamet",
+        "konumum"
+      ],
+      "description": "Tam ad, doğum yılı ve şehir gibi kimlik ayrıntıları"
+    },
+    {
+      "id": "hedefler",
+      "file": "hedefler.md",
+      "visibility": "relevant",
+      "keywords": [
+        "hedef",
+        "kariyer",
+        "gelir",
+        "para kazan",
+        "iş kur",
+        "is kur",
+        "sermaye",
+        "girişim",
+        "girisim",
+        "bağımsız",
+        "bagimsiz",
+        "gelecek",
+        "üniversite",
+        "universite",
+        "kendi iş",
+        "kendi is"
+      ],
+      "description": "Uzun vadeli hedefler ve çalışma motivasyonunun bağlamı"
+    },
+    {
+      "id": "calisma_bicimi",
+      "file": "calisma_bicimi.md",
+      "visibility": "relevant",
+      "keywords": [
+        "çalış",
+        "calis",
+        "başla",
+        "basla",
+        "ertele",
+        "öncelik",
+        "oncelik",
+        "plan",
+        "odak",
+        "unut",
+        "motivasyon",
+        "rutin",
+        "verim",
+        "istek",
+        "yapamıyorum",
+        "yapamiyorum",
+        "proje",
+        "ders",
+        "zaman yönet"
+      ],
+      "description": "Başlama, planlama, öncelik ve motivasyon tercihleri"
+    },
+    {
+      "id": "guncel_durum",
+      "file": "guncel_durum.md",
+      "visibility": "relevant",
+      "keywords": [
+        "okul",
+        "ders",
+        "sınav",
+        "sinav",
+        "dgs",
+        "elektrik",
+        "odtü",
+        "odtu",
+        "üniversite",
+        "universite",
+        "uyku",
+        "kalk",
+        "alarm",
+        "yatış",
+        "yatis",
+        "saat kaç",
+        "saat kac",
+        "haftalık",
+        "haftalik"
+      ],
+      "description": "Tarihli eğitim, sınav ve rutin bilgileri"
+    },
+    {
+      "id": "hassas_sinirlar",
+      "file": "hassas_sinirlar.md",
+      "visibility": "explicit",
+      "keywords": [
+        "aile",
+        "ailem",
+        "annem",
+        "babam",
+        "kardeşim",
+        "kardesim",
+        "ailevi",
+        "evdeki durum",
+        "kişisel alışkanlık",
+        "kisisel aliskanlik"
+      ],
+      "description": "Yalnızca kullanıcı konuyu kendisi açtığında kullanılacak hassas sınırlar"
+    }
+  ]
+}

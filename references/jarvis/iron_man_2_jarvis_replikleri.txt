@@ -1,0 +1,132 @@
+========================================================================
+IRON MAN 2 (2010) - J.A.R.V.I.S. REPLİKLERİ (BAĞLAMLI)
+========================================================================
+
+[1] Zaman: 00:18:05,300 --> 00:18:17,730 (Altyazı No: 224-228)
+ÖNCESİ / BAĞLAM: Tony Stark, Stark Expo açılışından ve Senato duruşmasından sonra evindeki atölyesine girer ve "Wake up. Daddy's home." (Uyan bakalım. Babacık eve geldi.) der.
+J.A.R.V.I.S.: "Welcome home, sir. Congratulations on the opening ceremonies. They were such a success, as was your Senate hearing. And may I say how refreshing it is to finally see you in a video with your clothing on, sir."
+
+------------------------------------------------------------------------
+[2] Zaman: 00:18:30,160 --> 00:18:34,250 (Altyazı No: 234)
+ÖNCESİ / BAĞLAM: Tony, klorofil içeceğini göstererek "How many ounces a day of this gobbledegook am I supposed to drink?" (Bu saçmalıktan günde kaç ons içmem gerekiyor?) diye sorar.
+J.A.R.V.I.S.: "We are up to 80 ounces a day to counteract the symptoms, sir."
+
+------------------------------------------------------------------------
+[3] Zaman: 00:18:39,090 --> 00:18:51,640 (Altyazı No: 236-239)
+ÖNCESİ / BAĞLAM: Tony, "Check palladium levels." (Paladyum seviyelerini kontrol et.) talimatını verir.
+J.A.R.V.I.S.: "Blood toxicity, 24%. It appears that the continued use of the Iron Man suit is accelerating your condition. Another core has been depleted."
+
+------------------------------------------------------------------------
+[4] Zaman: 00:18:56,690 --> 00:19:17,290 (Altyazı No: 241-246)
+ÖNCESİ / BAĞLAM: Tony, tükenen çekirdeği çıkarırken "God, they're running out quick." (Tanrım, çok çabuk tükeniyorlar.) der.
+J.A.R.V.I.S.: "I have run simulations on every known element, and none can serve as a viable replacement for the palladium core. You are running out of both time and options. Unfortunately, the device that's keeping you alive is also killing you."
+
+------------------------------------------------------------------------
+[5] Zaman: 00:19:18,790 --> 00:19:23,210 (Altyazı No: 247-248)
+ÖNCESİ / BAĞLAM: Pepper Potts atölyeye doğru yaklaşmaktadır (Tony araya girip "Mute." [Sesi kapat] der).
+J.A.R.V.I.S.: "Miss Potts is approaching. I recommend that you inform her..."
+
+------------------------------------------------------------------------
+[6] Zaman: 00:47:16,840 --> 00:47:40,660 (Altyazı No: 604-610)
+ÖNCESİ / BAĞLAM: Tony, Monako'da kendisine saldıran Ivan Vanko ve babası Anton Vanko hakkında araştırma yaptırmıştır.
+J.A.R.V.I.S.: "Query complete, sir. Anton Vanko was a Soviet physicist who defected to the United States in 1963. However, he was accused of espionage and was deported in 1967. His son, Ivan, who is also a physicist, was convicted of selling Soviet-era weapons-grade plutonium to Pakistan, and served 15 years in Kopeisk prison. No further records exist."
+
+------------------------------------------------------------------------
+[7] Zaman: 01:02:57,410 --> 01:03:03,200 (Altyazı No: 799-800)
+ÖNCESİ / BAĞLAM: Nick Fury, Rhodey'nin Mark II zırhını alıp götürmesine şaşırarak Tony'ye "The little brother walked in there, kicked your ass and took your suit? Is that possible?" (Küçük kardeş içeri daldı, seni patakladı ve zırhını aldı mı? Bu mümkün mü?) diye sorar.
+J.A.R.V.I.S.: "Well, according to Mr. Stark's database security guidelines, there are redundancies to prevent unauthorised usage."
+
+------------------------------------------------------------------------
+[8] Zaman: 01:21:34,650 --> 01:21:38,190 (Altyazı No: 1113)
+ÖNCESİ / BAĞLAM: Tony, 1974 Stark Expo maketini taratıp dijital bir tel kafes model oluşturmasını ister ("Jarvis, could you kindly Vac-U-Form a digital wire frame? I need a manipulatable projection.").
+J.A.R.V.I.S.: "1974 Stark Expo model scan complete, sir."
+
+------------------------------------------------------------------------
+[9] Zaman: 01:21:42,240 --> 01:21:44,780 (Altyazı No: 1115)
+ÖNCESİ / BAĞLAM: Tony, maketteki yapıları saydırır: "How many buildings are there?" (Orada kaç bina var?)
+J.A.R.V.I.S.: "Am I to include the Belgian waffle stands?"
+
+------------------------------------------------------------------------
+[10] Zaman: 01:22:20,360 --> 01:22:25,360 (Altyazı No: 1120)
+ÖNCESİ / BAĞLAM: Tony, modeldeki yürüyüş yollarını kaldırır: "Lose the footpaths. Get rid of them." (Yürüyüş yollarını kaldır. Onlardan kurtul.)
+J.A.R.V.I.S.: "What is it you're trying to achieve, sir?"
+
+------------------------------------------------------------------------
+[11] Zaman: 01:23:24,800 --> 01:23:33,930 (Altyazı No: 1128, 1130)
+ÖNCESİ / BAĞLAM: Tony, babası Howard Stark'ın Expo maketine gizlediği atom yapısını çözer (Tony araya girip "Thanks, Dad." [Teşekkürler baba] der).
+J.A.R.V.I.S.: "The proposed element should serve as a viable replacement for palladium. Unfortunately, it is impossible to synthesise."
+
+------------------------------------------------------------------------
+[12] Zaman: 01:25:49,440 --> 01:25:52,070 (Altyazı No: 1154)
+ÖNCESİ / BAĞLAM: Tony, yeni elementi sentezlemek için atölyesinde kendi parçacık hızlandırıcısını kurar ve çalıştırır.
+J.A.R.V.I.S.: "Initialising prismatic accelerator."
+
+------------------------------------------------------------------------
+[13] Zaman: 01:25:58,120 --> 01:26:00,580 (Altyazı No: 1155)
+ÖNCESİ / BAĞLAM: Prizmatik hızlandırıcı çalışırken enerji seviyesi yükselir.
+J.A.R.V.I.S.: "Approaching maximum power."
+
+------------------------------------------------------------------------
+[14] Zaman: 01:27:05,850 --> 01:27:12,030 (Altyazı No: 1157-1158)
+ÖNCESİ / BAĞLAM: Hızlandırıcı işlemi tamamlanır ve yeni element sentezlenir; Tony "That was easy." (Bu kolay oldu.) der.
+J.A.R.V.I.S.: "Congratulations, sir. You have created a new element."
+
+------------------------------------------------------------------------
+[15] Zaman: 01:27:19,990 --> 01:27:26,500 (Altyazı No: 1159-1160)
+ÖNCESİ / BAĞLAM: Tony, sentezlediği yeni üçgen çekirdeği göğsündeki yeni ark reaktörüne yerleştirir.
+J.A.R.V.I.S.: "Sir, the reactor has accepted the modified core. I will begin running diagnostics."
+
+------------------------------------------------------------------------
+[16] Zaman: 01:30:36,520 --> 01:30:38,360 (Altyazı No: 1212-1213)
+ÖNCESİ / BAĞLAM: Tony, Dummy robotuna etrafı toplamasını söylerken gelen bir aramayı fark eder ("You know I don't...").
+J.A.R.V.I.S.: "Incoming call with a blocked number, sir."
+
+------------------------------------------------------------------------
+[17] Zaman: 01:31:00,670 --> 01:31:02,010 (Altyazı No: 1221)
+ÖNCESİ / BAĞLAM: Arayan kişinin Ivan Vanko olduğunu anlayan Tony, "Trace him." (İzini sür.) emrini verir.
+J.A.R.V.I.S.: "Sir."
+
+------------------------------------------------------------------------
+[18] Zaman: 01:31:07,010 --> 01:31:11,220 (Altyazı No: 1224)
+ÖNCESİ / BAĞLAM: Tony, konum tespiti için sorar: "Jarvis, where is he?" (Jarvis, nerede?)
+J.A.R.V.I.S.: "Accessing the Oracle grid. Eastern Seaboard."
+
+------------------------------------------------------------------------
+[19] Zaman: 01:31:21,320 --> 01:31:24,990 (Altyazı No: 1228-1229)
+ÖNCESİ / BAĞLAM: Vanko, 40 dakika içinde intikamını alacağını söylerken Tony "Sounds good. Let's get together and hash it out." (Kulağa hoş geliyor. Bir araya gelip şu işi çözelim.) diyerek onu telefonda tutar.
+J.A.R.V.I.S.: "Tri-State area. Manhattan and outlying boroughs."
+
+------------------------------------------------------------------------
+[20] Zaman: 01:31:29,780 --> 01:31:31,790 (Altyazı No: 1231)
+ÖNCESİ / BAĞLAM: Vanko, "I hope you're ready." (Umarım hazırsındır.) deyip telefonu kapatır.
+J.A.R.V.I.S.: "Call trace incomplete."
+
+------------------------------------------------------------------------
+[21] Zaman: 01:31:42,340 --> 01:31:50,470 (Altyazı No: 1232, 1234)
+ÖNCESİ / BAĞLAM: Tony, yeni çekirdek tam test edilmeden Mark VI zırhının hazırlanmasını emreder ("You want to run some tests, run them. And assemble the suit while you're at it. Put it together now.").
+J.A.R.V.I.S.: "Sir... We are unclear as to the effects..."
+
+------------------------------------------------------------------------
+[22] Zaman: 01:36:57,400 --> 01:37:00,610 (Altyazı No: 1295)
+ÖNCESİ / BAĞLAM: Stark Expo'da Vanko tarafından uzaktan kontrol edilen War Machine zırhı Tony'ye nişan alınca Tony, "Jarvis, break in. I need to own him." (Jarvis, sisteme sız. Onu kontrol etmem gerek.) der.
+J.A.R.V.I.S.: "Yes, sir."
+
+------------------------------------------------------------------------
+[23] Zaman: 01:38:28,870 --> 01:38:31,870 (Altyazı No: 1323)
+ÖNCESİ / BAĞLAM: Tony, uçarken JARVIS'e sistem sızma durumunu sorar: "How are we doing, Jarvis?" (Durum nedir, Jarvis?)
+J.A.R.V.I.S.: "Remote reboot unsuccessful."
+
+------------------------------------------------------------------------
+[24] Zaman: 01:42:26,610 --> 01:42:31,360 (Altyazı No: 1347-1348)
+ÖNCESİ / BAĞLAM: Tony, peşindeki Hammer dronlarını atlatmaya çalışırken dronların iletişim protokolünü inceler.
+J.A.R.V.I.S.: "Each set of drones is communicating in its own unique language."
+
+------------------------------------------------------------------------
+[25] Zaman: 01:45:00,720 --> 01:45:07,930 (Altyazı No: 1363-1364)
+ÖNCESİ / BAĞLAM: Natasha Romanoff, Hammer tesisinden Rhodey'nin zırhını yeniden başlatır ve Tony'ye "You got your best friend back." (En iyi dostunu geri aldın.) der.
+J.A.R.V.I.S.: "Thank you very much, Agent Romanoff. Well done with the new chest piece. I am reading significantly higher output and your vitals all look promising."
+
+------------------------------------------------------------------------
+[26] Zaman: 01:48:59,370 --> 01:49:06,170 (Altyazı No: 1428-1430)
+ÖNCESİ / BAĞLAM: Tony ve Rhodey, tüm Hammer dronlarını yok ettikten sonra Natasha parkı tahliye planını koordine eder. O sırada Vanko kendi zırhıyla (Whiplash Mark II) yaklaşmaktadır.
+J.A.R.V.I.S.: "Heads up. You got one more drone incoming. This one looks different. The repulsor signature is significantly higher."

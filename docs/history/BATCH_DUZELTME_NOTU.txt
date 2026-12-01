@@ -1,0 +1,15 @@
+EMBER v8 - Windows BAT satir sonu duzeltmesi
+
+Sorun: Onceki paketteki .bat dosyalari LF (Unix) satir sonuyla paketlenmisti.
+Windows CMD komutlari okurken satir basindaki ilk karakteri yutuyordu:
+setlocal -> etlocal, echo -> cho.
+
+Duzeltme: Tum .bat dosyalari Windows CRLF satir sonlariyla yeniden kaydedildi.
+Komut icerigi degistirilmedi.
+
+Uygulama:
+1. Bu ZIP icerigini mevcut EMBER klasorune cikart.
+2. Ayni isimli dosyalarin uzerine yaz.
+3. NGROK_BASLAT.bat dosyasini tekrar calistir.
+
+Bu yama ngrok'u otomatik baslatmaz; yalnizca CMD satir sonu sorununu duzeltir.

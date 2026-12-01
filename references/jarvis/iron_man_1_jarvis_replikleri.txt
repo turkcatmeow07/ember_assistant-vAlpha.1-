@@ -1,0 +1,151 @@
+IRON MAN (2008) - J.A.R.V.I.S. REPLİKLERİ VE ÖNCESİNDEKİ BAĞLAM
+===========================================================================
+
+1. [Altyazı #126 - 129 | 00:09:08,965 --> 00:09:20,433]
+Öncesi  : Olay / Öncesi: Muhabir Christine Everhart, Tony Stark'ın Malibu'daki malikanesinde sabah uyanır ve salonda dolaşmaya başlar.
+J.A.R.V.I.S.: Good morning. It's 7:00 a.m. The weather in Malibu is 72 degrees with scattered clouds. The surf conditions are fair with waist-to-shoulder high lines. High tide will be at 10:52 a.m.
+---------------------------------------------------------------------------
+2. [Altyazı #132 | 00:10:03,269 --> 00:10:05,562]
+Öncesi  : Olay / Öncesi: Christine Everhart, Tony'yi ararken zırh odasının/atölyenin kilitli kapısına yaklaşır ve açmaya çalışır.
+J.A.R.V.I.S.: You are not authorized to access this area.
+---------------------------------------------------------------------------
+3. [Altyazı #143 | 00:10:51,192 --> 00:10:54,444]
+Öncesi  : Tony Stark (Atölyede klasik arabası üzerinde çalışırken): "Give me an exploded view." (Bana patlatılmış görünümü ver.)
+J.A.R.V.I.S.: The compression in cylinder three appears to be low.
+---------------------------------------------------------------------------
+4. [Altyazı #647 | 00:54:20,715 --> 00:54:24,134]
+Öncesi  : Tony Stark (Yeni Mark II zırhını tasarlamak üzere atölyesine inerken): "Jarvis, you up?" (Jarvis, uyanık mısın?)
+J.A.R.V.I.S.: For you, sir, always.
+---------------------------------------------------------------------------
+5. [Altyazı #649 | 00:54:29,474 --> 00:54:33,185]
+Öncesi  : Tony Stark: "I'd like to open a new project file, index as Mark II." (Yeni bir proje dosyası açmak istiyorum, Mark II olarak indeksle.)
+J.A.R.V.I.S.: Shall I store this on the Stark Industries Central Database?
+---------------------------------------------------------------------------
+6. [Altyazı #652 | 00:54:38,858 --> 00:54:41,568]
+Öncesi  : Tony Stark: "Till further notice, why don't we just keep everything on my private server?" (İkinci bir emre kadar her şeyi özel sunucumda tutalım.)
+J.A.R.V.I.S.: Working on a secret project, are we, sir?
+---------------------------------------------------------------------------
+7. [Altyazı #676 - 677 | 00:57:33,283 --> 00:57:36,535]
+Öncesi  : Tony Stark (Atölyede uçuş stabilizatörünü test ederken Jarvis'in bildirim sesini duyar): "Yeah, everything's... What?" (Evet, her şey... Ne var?)
+J.A.R.V.I.S.: Obadiah's upstairs. What would you like me to tell him?
+---------------------------------------------------------------------------
+8. [Altyazı #734 | 01:01:16,422 --> 01:01:19,341]
+Öncesi  : Tony Stark (Mark II zırhını ilk kez tamamen giyip kaskı kapattıktan sonra): "Jarvis, are you there?" (Jarvis, orada mısın?)
+J.A.R.V.I.S.: At your service, sir.
+---------------------------------------------------------------------------
+9. [Altyazı #735 | 01:01:19,425 --> 01:01:21,677]
+Öncesi  : Tony Stark: "Engage Heads Up Display." (Baş üstü ekranını devreye sok.)
+J.A.R.V.I.S.: Check.
+---------------------------------------------------------------------------
+10. [Altyazı #737 | 01:01:23,888 --> 01:01:25,347]
+Öncesi  : Tony Stark: "Import all preferences from home interface." (Ev arayüzündeki tüm tercihleri içe aktar.)
+J.A.R.V.I.S.: Will do, sir.
+---------------------------------------------------------------------------
+11. [Altyazı #739 | 01:01:33,398 --> 01:01:36,900]
+Öncesi  : Tony Stark: "All right, what do you say?" (Pekala, ne diyorsun?)
+J.A.R.V.I.S.: I have indeed been uploaded, sir. We're online and ready.
+---------------------------------------------------------------------------
+12. [Altyazı #741 | 01:01:38,695 --> 01:01:41,697]
+Öncesi  : Tony Stark: "Can we start the virtual walk-around?" (Sanal çevre kontrolünü başlatabilir miyiz?)
+J.A.R.V.I.S.: Importing preferences and calibrating virtual environment.
+---------------------------------------------------------------------------
+13. [Altyazı #743 | 01:01:43,157 --> 01:01:44,700]
+Öncesi  : Tony Stark: "Do a check on control surfaces." (Kontrol yüzeylerini bir kontrol et.)
+J.A.R.V.I.S.: As you wish.
+---------------------------------------------------------------------------
+14. [Altyazı #744 | 01:02:06,597 --> 01:02:09,141]
+Öncesi  : Olay / Öncesi: Zırhın kanatçıkları ve dış yüzey mekanizmaları açılıp kapanarak testini tamamlar.
+J.A.R.V.I.S.: Test complete. Preparing to power down and begin diagnostics.
+---------------------------------------------------------------------------
+15. [Altyazı #747 - 748 | 01:02:13,813 --> 01:02:17,566]
+Öncesi  : Tony Stark: "Do a weather and ATC check. Start listening in on ground control." (Hava durumu ve hava trafik kontrolünü yap. Yer kontrolünü dinlemeye başla.)
+J.A.R.V.I.S.: Sir, there are still terabytes of calculations needed before an actual flight is...
+---------------------------------------------------------------------------
+16. [Altyazı #754 | 01:03:22,340 --> 01:03:26,134]
+Öncesi  : Tony Stark (Test uçuşunda gökyüzüne doğru yükselirken): "All right, let's see what this thing can do. What's SR-71's record?" (Pekala, bakalım bu şey neler yapabiliyor. SR-71'in rekoru nedir?)
+J.A.R.V.I.S.: The altitude record for fixed wing flight is 85,000 feet, sir.
+---------------------------------------------------------------------------
+17. [Altyazı #756 | 01:03:32,391 --> 01:03:36,019]
+Öncesi  : Tony Stark (85.000 feet rekorunu kırmak için tırmanmaya devam ederken): "Records are made to be broken! Come on!" (Rekorlar kırılmak içindir! Hadi!)
+J.A.R.V.I.S.: Sir, there is a potentially fatal buildup of ice occurring.
+---------------------------------------------------------------------------
+18. [Altyazı #764 - 766 | 01:06:12,551 --> 01:06:18,181]
+Öncesi  : Tony Stark (Donma tehlikesi atlattıktan sonra atölyede sesli not alırken): "Hull pressurization is problematic. I'm thinking icing is the probable factor." (Gövde basınçlandırması sorunlu. Buzlanmanın muhtemel etken olduğunu düşünüyorum.)
+J.A.R.V.I.S.: A very astute observation, sir. Perhaps, if you intend to visit other planets, we should improve the exosystems.
+---------------------------------------------------------------------------
+19. [Altyazı #770 | 01:06:28,067 --> 01:06:29,317]
+Öncesi  : Tony Stark (Altın-titanyum alaşımı kullanmasını istedikten sonra): "Got it?" (Anladın mı?)
+J.A.R.V.I.S.: Yes.
+---------------------------------------------------------------------------
+20. [Altyazı #771 | 01:06:29,402 --> 01:06:31,736]
+Öncesi  : Tony Stark (Yeni alaşım talimatının ardından): "Yes." (Jarvis'in onayından hemen sonra devam eder.)
+J.A.R.V.I.S.: Shall I render using proposed specifications?
+---------------------------------------------------------------------------
+21. [Altyazı #777 | 01:06:46,544 --> 01:06:49,045]
+Öncesi  : Tony Stark (Televizyonda kendi düzenlediği yardım galasının haberini görünce): "Jarvis, we get an invite for that?" (Jarvis, bunun için bir davetiye aldık mı?)
+J.A.R.V.I.S.: I have no record of an invitation, sir.
+---------------------------------------------------------------------------
+22. [Altyazı #783 | 01:07:04,270 --> 01:07:06,438]
+Öncesi  : Olay / Öncesi: Bilgisayar ekranında altın-titanyum alaşımlı Mark III zırhının 3 boyutlu modellemesi tamamlanır.
+J.A.R.V.I.S.: The render is complete.
+---------------------------------------------------------------------------
+23. [Altyazı #785 | 01:07:08,274 --> 01:07:11,359]
+Öncesi  : Tony Stark (Tamamen altın rengindeki tasarıma bakıp): "A little ostentatious, don't you think?" (Biraz gösterişli, sence de öyle değil mi?)
+J.A.R.V.I.S.: What was I thinking? You're usually so discreet.
+---------------------------------------------------------------------------
+24. [Altyazı #787 | 01:07:15,698 --> 01:07:18,616]
+Öncesi  : Tony Stark: "Tell you what. Throw a little hot-rod red in there." (Sana ne diyeceğim. Şuraya biraz modifiye araba kırmızısı at.)
+J.A.R.V.I.S.: Yes, that should help you keep a low profile.
+---------------------------------------------------------------------------
+25. [Altyazı #788 | 01:07:21,787 --> 01:07:23,663]
+Öncesi  : Olay / Öncesi: Kırmızı ve altın renkli Mark III zırhının yeni görselleştirmesi tamamlanır.
+J.A.R.V.I.S.: The render is complete.
+---------------------------------------------------------------------------
+26. [Altyazı #790 - 791 | 01:07:26,125 --> 01:07:30,962]
+Öncesi  : Tony Stark (Galaya gitmek üzere hazırlanırken): "Hey, I like it. Fabricate it. Paint it." (Hey, beğendim. Üret şunu. Boya.)
+J.A.R.V.I.S.: Commencing automated assembly. Estimated completion time is five hours.
+---------------------------------------------------------------------------
+27. [Altyazı #1024 - 1025 | 01:25:06,351 --> 01:25:12,106]
+Öncesi  : Tony Stark (Gulmira'daki çatışmadan hasarlı zırhla dönüp çıkarırken sıkışınca): "Hey!" (Hey!)
+J.A.R.V.I.S.: It is a tight fit, sir. Sir, the more you struggle, the more this is going to hurt.
+---------------------------------------------------------------------------
+28. [Altyazı #1028 | 01:25:19,114 --> 01:25:22,866]
+Öncesi  : Tony Stark (Zırh çıkarma mekanizması kolunu sıkıştırırken): "I really should be able to..." (Aslında bunu yapabilmem lazım...)
+J.A.R.V.I.S.: Please, try not to move, sir.
+---------------------------------------------------------------------------
+29. [Altyazı #1192 - 1193 | 01:44:35,143 --> 01:44:40,231]
+Öncesi  : Tony Stark (Obadiah göğsündeki yeni reaktörü çaldığı için eski/zayıf Mark I reaktörüyle zırhı giyip havalanırken): "How do you think the Mark I chest piece is going to hold up?" (Sence Mark I göğüs parçası ne kadar dayanacak?)
+J.A.R.V.I.S.: The suit's at 48% power and falling, sir. That chest piece was never designed for sustained flight.
+---------------------------------------------------------------------------
+30. [Altyazı #1206 | 01:45:59,978 --> 01:46:02,104]
+Öncesi  : Tony Stark (Otobandaki dövüşte sivilleri kurtarmak için enerjiyi göğüs ışınına yönlendirir): "Divert power to chest RT." (Gücü göğüs reaktörüne yönlendir.)
+J.A.R.V.I.S.: Power reduced to 19%.
+---------------------------------------------------------------------------
+31. [Altyazı #1215 | 01:47:24,896 --> 01:47:26,856]
+Öncesi  : Obadiah Stane (Iron Monger zırhının roketlerini ateşleyip havalanarak Tony'yi yakalar): "I've made some upgrades of my own!" (Ben de kendimce bazı geliştirmeler yaptım!)
+J.A.R.V.I.S.: Sir, it appears that his suit can fly.
+---------------------------------------------------------------------------
+32. [Altyazı #1217 | 01:47:28,692 --> 01:47:30,985]
+Öncesi  : Tony Stark: "Duly noted. Take me to maximum altitude." (Not edildi. Beni maksimum irtifaya çıkar.)
+J.A.R.V.I.S.: With only 15% power, the odds of reaching that...
+---------------------------------------------------------------------------
+33. [Altyazı #1223 | 01:48:01,558 --> 01:48:03,476]
+Öncesi  : Olay / Öncesi: Tony, Obadiah'yı dondurmak için hızla gökyüzüne tırmanmaktadır.
+J.A.R.V.I.S.: Thirteen percent power, sir.
+---------------------------------------------------------------------------
+34. [Altyazı #1224 | 01:48:07,481 --> 01:48:09,523]
+Öncesi  : Tony Stark (Tırmanmaya devam ederken): "Climb!" (Tırman!)
+J.A.R.V.I.S.: Eleven percent.
+---------------------------------------------------------------------------
+35. [Altyazı #1225 | 01:48:16,239 --> 01:48:18,365]
+Öncesi  : Tony Stark: "Keep going!" (Devam et!)
+J.A.R.V.I.S.: Seven percent power.
+---------------------------------------------------------------------------
+36. [Altyazı #1231 - 1232 | 01:48:54,778 --> 01:49:01,116]
+Öncesi  : Olay / Öncesi: Obadiah'nın zırhı donup düşmeye başlar; Tony'nin enerjisi ise kritik seviyeye iner.
+J.A.R.V.I.S.: Two percent. We are now running on emergency backup power.
+---------------------------------------------------------------------------
+37. [Altyazı #1236 | 01:49:34,484 --> 01:49:38,612]
+Öncesi  : Tony Stark (Çatıdaki son dövüşte sistemleri kontrol ederken): "Weapons status?" (Silah durumu?)
+J.A.R.V.I.S.: Repulsors offline. Missiles offline.
+---------------------------------------------------------------------------

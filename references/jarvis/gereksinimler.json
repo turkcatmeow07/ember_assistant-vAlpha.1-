@@ -1,0 +1,242 @@
+{
+  "schema_version": 2,
+  "title": "JARVIS-derived Ember behavioral requirements",
+  "source": "references/jarvis/JARVIS_DERIN_METIN_ANALIZI.md",
+  "source_scope": {
+    "films": 3,
+    "selected_scenes": 93,
+    "not_full_transcripts": true
+  },
+  "note": "Requirements are behavioral/system design interpretations, not dialogue imitation. Status is based on current source inspection and tests; partial means prompt guidance or partial infrastructure exists, not full end-to-end behavior.",
+  "requirements": [
+    {
+      "id": "JR-01",
+      "requirement": "Ortam özeti konum ve kullanıcı ilgisine göre seçilmeli",
+      "source_examples": "IM1-01",
+      "implementation": "app/cekirdek/zaman.py; app/cekirdek/world_state.py",
+      "status": "planned",
+      "gap": "Hava, konum ve takvim adaptörleri henüz bağlı değil."
+    },
+    {
+      "id": "JR-02",
+      "requirement": "Yetki persona dışında politika katmanında belirlenmeli",
+      "source_examples": "IM1-02",
+      "implementation": "app/araclar/kayit.py; app/prompts/guvenlik_politikasi.txt",
+      "status": "partial",
+      "gap": "Araç izinleri mevcut; tüm işlem aileleri için tek merkezî politika motoru henüz tamamlanmadı.",
+      "source_review": "IM2-07 kanıt listesinden çıkarıldı: konuşan Natasha Romanoff (J.A.R.V.I.S. değil)."
+    },
+    {
+      "id": "JR-03",
+      "requirement": "İş sırasında bulunan ilgili teknik sorun ayrıca bildirilmeli",
+      "source_examples": "IM1-03",
+      "implementation": "app/araclar/; app/davranis/iletisim_profili.py",
+      "status": "partial",
+      "gap": "İletişim yönlendirmesi eklendi; araç bulgularını ortak yapılandırılmış sonuçta toplama eksik."
+    },
+    {
+      "id": "JR-04",
+      "requirement": "Hazır olma iddiası gerçek servis sağlığına dayanmalı",
+      "source_examples": "IM1-04; IM1-08; IM1-11",
+      "implementation": "app/cekirdek/yetenek_kaydi.py",
+      "status": "partial",
+      "gap": "Bazı yetenekler denetleniyor; bütün servisler için sağlık adaptörleri yok."
+    },
+    {
+      "id": "JR-05",
+      "requirement": "Önemli veri saklama/aktarım kararlarında gerekli onay sorulmalı",
+      "source_examples": "IM1-05; IM1-06",
+      "implementation": "app/araclar/kayit.py; app/ember_depo.py",
+      "status": "partial",
+      "gap": "Araç riskleri var; genel karar/onay yaşam döngüsü tamamlanmadı."
+    },
+    {
+      "id": "JR-06",
+      "requirement": "Ziyaretçi/arama gibi olaylarda bildir ve cevap kararını kullanıcıya bırak",
+      "source_examples": "IM2-16",
+      "implementation": "app/cekirdek/event_bus.py; app/cekirdek/notification_center.py",
+      "status": "partial",
+      "gap": "Olay/bildirim altyapısı var; ziyaretçi ve telefon olay adaptörleri yok.",
+      "source_review": "IM1-07 kanıt listesinden çıkarıldı: konuşan doğrulanamadı, Pepper olası (tartışmalı)."
+    },
+    {
+      "id": "JR-07",
+      "requirement": "Basit komutlarda kısa ve doğru işlem onayı ver",
+      "source_examples": "IM1-09; IM1-10; IM2-17",
+      "implementation": "app/davranis/iletisim_profili.py; app/davranis/modlar/",
+      "status": "partial",
+      "gap": "İletişim kaydı seçiliyor; tüm araç sonuçları ortak ACK sözleşmesine bağlanmadı."
+    },
+    {
+      "id": "JR-08",
+      "requirement": "Devam eden, tamamlanan ve başarısız işler ayrı durum olmalı",
+      "source_examples": "IM1-12; IM1-14; IM1-26",
+      "implementation": "app/ember_depo.py; app/cekirdek/event_bus.py",
+      "status": "partial",
+      "gap": "Görev/depo ve olay altyapısı var; genel görev state machine tamamlanmadı."
+    },
+    {
+      "id": "JR-09",
+      "requirement": "Risk ve eksik önkoşullar somut veriyle bildirilmeli",
+      "source_examples": "IM1-15; IM1-17; IM1-32",
+      "implementation": "app/davranis/katmanlar/04_risk_ve_yetki.txt; app/araclar/kayit.py",
+      "status": "partial",
+      "gap": "İstem yönlendirmesi var; ortak ölçülebilir risk değerlendirme motoru yok."
+    },
+    {
+      "id": "JR-10",
+      "requirement": "Ölçüm, tahmin ve çıkarım dilde ayrılmalı",
+      "source_examples": "IM1-16; IM1-17; IM1-29",
+      "implementation": "app/cekirdek/world_state.py; app/cekirdek/context.py; app/davranis/katmanlar/05_dogruluk_ve_ozdenetim.txt",
+      "status": "partial",
+      "gap": "Dünya olguları kaynak/güven taşır; tüm araç sonuçları aynı provenance sözleşmesini kullanmıyor."
+    },
+    {
+      "id": "JR-11",
+      "requirement": "Takdir somut katkı ve kanıta bağlanmalı",
+      "source_examples": "IM1-18; IM2-14",
+      "implementation": "app/davranis/katmanlar/06_iletisim_mimarisi.txt",
+      "status": "partial",
+      "gap": "Yönerge var; sosyal yanıtın kanıta bağlılığını otomatik ölçen test seti sınırlı.",
+      "source_review": "IM2-25 kanıt listesinden çıkarıldı: teşekkür Tony'nin, devamı Natasha'nın."
+    },
+    {
+      "id": "JR-12",
+      "requirement": "Amaç belirsizse tek, hedefe yönelik soru sorulmalı",
+      "source_examples": "IM2-09; IM2-10",
+      "implementation": "app/davranis/katmanlar/02_muhakeme_ve_karar.txt",
+      "status": "partial",
+      "gap": "Kural prompt'ta var; yapılandırılmış eksik-bilgi/clarification motoru yok."
+    },
+    {
+      "id": "JR-13",
+      "requirement": "Kaynak kapsamı ve kayıt yokluğu açıkça belirtilmeli",
+      "source_examples": "IM1-21; IM2-06; IM3-07",
+      "implementation": "app/davranis/katmanlar/05_dogruluk_ve_ozdenetim.txt; app/davranis/iletisim_profili.py",
+      "status": "partial",
+      "gap": "İletişim politikası kaynak sınırını ister; araç kaynak metadata standardı eksik."
+    },
+    {
+      "id": "JR-14",
+      "requirement": "Teorik uygunluk ile pratik uygulanabilirlik ayrı değerlendirilmeli",
+      "source_examples": "IM2-11",
+      "implementation": "app/davranis/katmanlar/02_muhakeme_ve_karar.txt",
+      "status": "partial",
+      "gap": "Muhakeme yönergesi var; ayrı fizibilite çıktısı/veri modeli yok."
+    },
+    {
+      "id": "JR-15",
+      "requirement": "İşlem aşamaları ve ara sonuçlar raporlanmalı",
+      "source_examples": "IM2-12; IM2-15",
+      "implementation": "app/cekirdek/event_bus.py; app/ember_depo.py",
+      "status": "partial",
+      "gap": "Olay altyapısı var; tüm araçlar ortak ilerleme olayları yayınlamıyor."
+    },
+    {
+      "id": "JR-16",
+      "requirement": "Başarısız işlem tamamlanmış gibi sunulmamalı",
+      "source_examples": "IM2-20; IM2-23",
+      "implementation": "app/davranis/katmanlar/05_dogruluk_ve_ozdenetim.txt; app/cekirdek/yetenek_kaydi.py",
+      "status": "partial",
+      "gap": "Kural ve yetenek denetimi var; tüm araçların sonuç enum'u ortak değil."
+    },
+    {
+      "id": "JR-17",
+      "requirement": "Yerel komutun arkasındaki kullanıcı amacı yorumlanmalı",
+      "source_examples": "IM2-10; IM3-10",
+      "implementation": "app/davranis/katmanlar/02_muhakeme_ve_karar.txt",
+      "status": "partial",
+      "gap": "Prompt yönergesi var; ayrı niyet/plan modeli yok."
+    },
+    {
+      "id": "JR-18",
+      "requirement": "Mizah ortak bağlamdan doğmalı ve görevi bozmamalı",
+      "source_examples": "IM1-06; IM1-23; IM1-24; IM2-09; IM3-11",
+      "implementation": "app/davranis/motor.py; app/davranis/iletisim_profili.py",
+      "status": "partial",
+      "gap": "Mizah uygunluğu seçiliyor; bağlam dayanağını doğrulayan model değerlendirmesi yok.",
+      "source_review": "IM3-03 kanıt listesinden çıkarıldı: mizahın taşıyıcı cümlesi ('siestas') Tony'nin."
+    },
+    {
+      "id": "JR-19",
+      "requirement": "Kullanıcı tercihleri küçük gündelik ayrıntılar dahil gizlilikle saklanmalı",
+      "source_examples": "IM3-12",
+      "implementation": "app/kullanici/profil_yoneticisi.py; app/kullanici/profil/",
+      "status": "partial",
+      "gap": "Düzenlenebilir profil var; otomatik epizodik/semantik hafıza üretimi yok."
+    },
+    {
+      "id": "JR-20",
+      "requirement": "Kriz bildirimi öncelik sıralı, kısa ve ölçüme dayalı olmalı",
+      "source_examples": "IM3-13; IM3-15; IM3-22; IM3-24",
+      "implementation": "app/davranis/modlar/kriz.txt; app/davranis/iletisim_profili.py",
+      "status": "partial",
+      "gap": "Kriz iletişim kaydı var; gerçek sensör/olay verisiyle tam kriz orkestrasyonu yok."
+    },
+    {
+      "id": "JR-21",
+      "requirement": "Sistem olgunluğu ve kullanım amacı ayrı bildirilmelidir",
+      "source_examples": "IM3-14",
+      "implementation": "app/cekirdek/yetenek_kaydi.py; app/config/yetenekler.json",
+      "status": "partial",
+      "gap": "Yetenek durumu var; olgunluk/readiness seviyeleri tüm yeteneklerde tanımlı değil."
+    },
+    {
+      "id": "JR-22",
+      "requirement": "Bilinen protokol/terim hafızadan tanınmalı; yüksek etkide onay alınmalı",
+      "source_examples": "IM3-25; IM3-30",
+      "implementation": "app/kullanici/; app/araclar/kayit.py",
+      "status": "planned",
+      "gap": "Prosedürel hafıza ve ortak onay kapısı henüz yok."
+    },
+    {
+      "id": "JR-23",
+      "requirement": "Kendi servis arızasını fark edip raporlamalı",
+      "source_examples": "IM3-16; IM3-19",
+      "implementation": "app/cekirdek/yetenek_kaydi.py; app/cekirdek/telemetry_service.py",
+      "status": "partial",
+      "gap": "Bazı servis/sensör denetimleri var; tüm kritik servisler için health supervisor yok."
+    },
+    {
+      "id": "JR-24",
+      "requirement": "Girdi kaynağı güvenilirliği sonuç olasılığından ayrı gösterilmeli",
+      "source_examples": "IM3-20",
+      "implementation": "app/cekirdek/world_state.py; app/cekirdek/context.py",
+      "status": "partial",
+      "gap": "WorldState kaynak/güven taşır; araç çıktıları için ortak kaynak kalite modeli eksik."
+    },
+    {
+      "id": "JR-25",
+      "requirement": "Ara sonuç geldikçe araştırma/iz sürme durumu güncellenmeli",
+      "source_examples": "IM2-18; IM2-20; IM3-08; IM3-09",
+      "implementation": "app/araclar/; app/cekirdek/event_bus.py",
+      "status": "planned",
+      "gap": "Genel artımlı araştırma durumu ve devam eden arama kaydı yok."
+    },
+    {
+      "id": "JR-26",
+      "requirement": "Üçüncü kişilerin rolü ve konuşmacı atfı doğru tutulmalı",
+      "source_examples": "IM2-07; IM2-25; IM3-03; IM3-28",
+      "implementation": "app/kullanici/profil/; app/davranis/iletisim_profili.py",
+      "status": "planned",
+      "gap": "Kişi/rol grafı ve konuşmacı atıf sistemi henüz yok. Konuşmacısı belirsiz girdi 'doğrulanmadı' etiketiyle taşınmalı, tahminle birine atfedilmemeli.",
+      "source_review": "Bu dört sahne kaynak katalogdaki konuşmacı atıf hatalarıdır (negatif örnek): Natasha/Tony/Rhodey cümleleri J.A.R.V.I.S. repliği gibi kaydedilmişti. Gereksinimin gerekçesini bu hatalar güçlendirir."
+    },
+    {
+      "id": "JR-27",
+      "requirement": "Kullanıcı kararına saygı ile teknik itiraz birlikte bulunmalı",
+      "source_examples": "IM1-15; IM2-21; IM3-01",
+      "implementation": "app/davranis/katmanlar/02_muhakeme_ve_karar.txt; app/davranis/katmanlar/04_risk_ve_yetki.txt",
+      "status": "partial",
+      "gap": "Karar/itiraz yönergesi var; tek seferlik itirazı görev yaşam döngüsüne bağlama eksik."
+    },
+    {
+      "id": "JR-28",
+      "requirement": "Görev sonunda sonuç ve mantıklı sonraki adım sunulmalı",
+      "source_examples": "IM1-14; IM1-26; IM2-15; IM3-30",
+      "implementation": "app/davranis/iletisim_profili.py; app/ember_depo.py",
+      "status": "partial",
+      "gap": "İletişim seçimi eklendi; tüm görev araçları ortak kapanış raporu üretmiyor."
+    }
+  ]
+}

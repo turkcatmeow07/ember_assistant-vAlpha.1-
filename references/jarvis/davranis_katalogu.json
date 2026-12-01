@@ -1,0 +1,1726 @@
+{
+  "schema_version": "4",
+  "source_note": "Kullanıcı tarafından sağlanan üç metin dosyasındaki sahne bağlamı ve J.A.R.V.I.S. repliklerinden türetilmiştir. Bu kayıt replik taklidi üretmek için değil, gözlenen davranışları analiz edip gereksinim ve test senaryosu çıkarmak içindir.",
+  "scene_count": 93,
+  "film_counts": {
+    "Iron Man (2008)": 37,
+    "Iron Man 2 (2010)": 26,
+    "Iron Man 3 (2013)": 30
+  },
+  "behavior_requirements": [
+    {
+      "id": "B01",
+      "name": "Durum farkindaligi ve sayisal raporlama",
+      "principle": "Soru beklemeden yalnızca bağlı ve doğrulanmış kaynaklardan gelen önemli durum değişimlerini algıla; raporda ölçüm, birim, kaynak ve zaman bilgisini koru.",
+      "evidence": [
+        "IM1-01",
+        "IM1-29",
+        "IM1-33",
+        "IM1-36",
+        "IM2-03",
+        "IM3-21",
+        "IM3-23",
+        "IM3-24"
+      ],
+      "integration": "kismi",
+      "next": "WorldState ve gerçek ölçüm adaptörleri; mevcut turda ölçülebilir bağlamla raporlama dili."
+    },
+    {
+      "id": "B02",
+      "name": "Olay tetiklemeli bildirim",
+      "principle": "Kullanıcı mesajı olmadan gerçekleşen olayları event kaynağından al; önem ve bildirim eşiği varsa kısa bildirim üret.",
+      "evidence": [
+        "IM2-05",
+        "IM2-16",
+        "IM3-13",
+        "IM3-22",
+        "IM3-27",
+        "IM3-29"
+      ],
+      "integration": "planlandi",
+      "next": "EventBus, event producer, bildirim kuyruğu ve susturma/öncelik kuralları.",
+      "excluded_evidence": [
+        "IM1-07"
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "Risk ve uygulanabilirlik değerlendirmesi",
+      "principle": "İşlem öncesi eksik test, kaynak sınırı, kritik eşik ve olası sonucu tespit et; uyarıyı gerekçeyle bildir.",
+      "evidence": [
+        "IM1-15",
+        "IM1-17",
+        "IM1-29",
+        "IM1-32",
+        "IM2-04",
+        "IM2-21",
+        "IM3-01",
+        "IM3-14"
+      ],
+      "integration": "kismi",
+      "next": "Merkezi PolicyEngine ve araç risk metadata’sı."
+    },
+    {
+      "id": "B04",
+      "name": "Bağlamdan niyet çıkarma ve netleştirme",
+      "principle": "Belirsiz talimatta uygulamanın amacını sor; amaç açıksa gereksiz soru üretmeden uygun sonraki adımı hazırla.",
+      "evidence": [
+        "IM1-05",
+        "IM1-20",
+        "IM2-10",
+        "IM3-10",
+        "IM3-25"
+      ],
+      "integration": "ilk_surumu_entegre",
+      "next": "Dinamik tur profili ve tek gerekli soruyu belirleme; çok adımlı planlayıcı sonraki aşama."
+    },
+    {
+      "id": "B05",
+      "name": "Araştırma, sentez ve analitik çalışma",
+      "principle": "Birden fazla veri kaynağını ve geçmiş bulguyu birleştir; simülasyon/karşılaştırma/çıkarım yap; kanıt ile hipotezi ayır.",
+      "evidence": [
+        "IM1-03",
+        "IM1-18",
+        "IM2-04",
+        "IM2-06",
+        "IM2-11",
+        "IM2-24",
+        "IM3-05",
+        "IM3-08",
+        "IM3-09",
+        "IM3-19"
+      ],
+      "integration": "ilk_surumu_entegre",
+      "next": "Araştırma çalışma planı, kaynak kaydı ve doğrulanabilir çıktı."
+    },
+    {
+      "id": "B06",
+      "name": "Görev yürütme ve sonuç doğrulama",
+      "principle": "Talimatı adımlara çevir, gerçek araçla uygula, sonucu doğrula ve yalnızca kanıt varsa tamamlandı de.",
+      "evidence": [
+        "IM1-12",
+        "IM1-14",
+        "IM1-22",
+        "IM1-26",
+        "IM2-08",
+        "IM2-12",
+        "IM2-15",
+        "IM3-05",
+        "IM3-30"
+      ],
+      "integration": "kismi",
+      "next": "Kalıcı TaskManager, adım/checkpoint ve doğrulama sözleşmeleri."
+    },
+    {
+      "id": "B07",
+      "name": "Hafıza ve tercih sürekliliği",
+      "principle": "Kullanıcı tarafından paylaşılmış ve saklanmasına izin verilmiş tercihleri, proje bağlamını ve ilgili geçmiş olayları gerektiği yerde kullan.",
+      "evidence": [
+        "IM1-10",
+        "IM1-21",
+        "IM2-01",
+        "IM2-02",
+        "IM3-02",
+        "IM3-12"
+      ],
+      "integration": "kismi",
+      "next": "Kaynaklı, silinebilir ve düzeltilebilir MemoryStore; mevcut profil.txt sınırlı.",
+      "excluded_evidence": [
+        "IM3-03"
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "Kontekst tabanlı kuru mizah",
+      "principle": "Mizah hazır şaka değildir; konuşmanın içindeki çelişki veya somut ayrıntıdan çıkar ve hassas/kriz anında kapanır.",
+      "evidence": [
+        "IM1-06",
+        "IM1-18",
+        "IM1-23",
+        "IM1-24",
+        "IM2-01",
+        "IM2-09",
+        "IM3-01",
+        "IM3-11"
+      ],
+      "integration": "ilk_surumu_entegre",
+      "next": "Mod seçici mizah iznini belirler; zamanla örnekli davranış testiyle ayarlanır.",
+      "excluded_evidence": [
+        "IM3-03"
+      ]
+    },
+    {
+      "id": "B09",
+      "name": "Dürüstlük, belirsizlik ve hata şeffaflığı",
+      "principle": "Kayıt yoksa yok de; başarısız veya tamamlanmamış işi açıkça bildir; belirsizliği ve güvenilir olmayan kaynağı saklama.",
+      "evidence": [
+        "IM1-21",
+        "IM2-11",
+        "IM2-20",
+        "IM2-23",
+        "IM3-07",
+        "IM3-14",
+        "IM3-16",
+        "IM3-19",
+        "IM3-20"
+      ],
+      "integration": "ilk_surumu_entegre",
+      "next": "Araç sonuçları için yapılandırılmış SUCCESS/PARTIAL/FAILED kanıtı."
+    },
+    {
+      "id": "B10",
+      "name": "Krizde bilgi önceliği",
+      "principle": "Krizde mizah ve gereksiz açıklamayı bırak; değişen ölçüm, kişi sayısı, kritik risk ve eylem sırasını kısa bildir.",
+      "evidence": [
+        "IM1-33",
+        "IM1-34",
+        "IM1-35",
+        "IM1-36",
+        "IM3-04",
+        "IM3-15",
+        "IM3-23",
+        "IM3-24"
+      ],
+      "integration": "ilk_surumu_entegre",
+      "next": "Kriz sinyallerinin yanlış pozitif testleri; güvenilir sensörler ve güvenli olay politikası."
+    },
+    {
+      "id": "B11",
+      "name": "Erişim, gizlilik ve kimlik doğrulama",
+      "principle": "Yetkisiz erişimi engelle; özel veriyi ve güvenlik kurallarını koru; kimlik doğrulamasını model tahminine bırakma.",
+      "evidence": [
+        "IM1-02",
+        "IM1-06",
+        "IM3-18"
+      ],
+      "integration": "kismi",
+      "next": "Makine tarafından uygulanan erişim kapsamı ve güvenli onay akışı.",
+      "excluded_evidence": [
+        "IM2-07",
+        "IM3-17"
+      ]
+    },
+    {
+      "id": "B12",
+      "name": "Sosyal nezaket ve üçüncü kişilere yaklaşım",
+      "principle": "Üçüncü kişilere bağlama uygun resmiyet ve nezaket göster; takdir ve teşekkürleri ölçülü kullan.",
+      "evidence": [
+        "IM3-13",
+        "IM3-28"
+      ],
+      "integration": "kismi",
+      "next": "Kişi/rol bağlamı ve hitap tercihleri hafızası.",
+      "excluded_evidence": [
+        "IM1-07",
+        "IM2-25"
+      ]
+    },
+    {
+      "id": "B13",
+      "name": "Öz-denetim ve yetenek farkındalığı",
+      "principle": "Kendi servis/araç durumunu izleyebildiğin ölçüde izle; arıza, sınırlı bağlantı veya eksik yeteneği gerçek durum olarak bildir.",
+      "evidence": [
+        "IM2-20",
+        "IM2-23",
+        "IM3-16",
+        "IM3-19"
+      ],
+      "integration": "planlandi",
+      "next": "ServiceHealth kayıtları ve gerçek self-check producer’ları."
+    },
+    {
+      "id": "B14",
+      "name": "İletişim ritmi ve bilgi ekonomisi",
+      "principle": "Operasyonel bilgi kısa ve doğrudan; analiz gereken yerde ayrıntılı; aynı karakter her durumda bağlama göre farklı iletişim yoğunluğu kullanır.",
+      "evidence": [
+        "IM1-09",
+        "IM1-14",
+        "IM1-22",
+        "IM1-33",
+        "IM1-37",
+        "IM3-24"
+      ],
+      "integration": "ilk_surumu_entegre",
+      "next": "Mod bazlı yanıt direktifleri ve konuşma kalite değerlendirmesi."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "IM1-01",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 1,
+      "subtitle_reference": "Altyazı #126 - 129 | 00:09:08,965 --> 00:09:20,433",
+      "timecode": "00:09:08,965 --> 00:09:20,433",
+      "context": "Olay / Öncesi: Muhabir Christine Everhart, Tony Stark'ın Malibu'daki malikanesinde sabah uyanır ve salonda dolaşmaya başlar.",
+      "jarvis_utterance": "Good morning. It's 7:00 a.m. The weather in Malibu is 72 degrees with scattered clouds. The surf conditions are fair with waist-to-shoulder high lines. High tide will be at 10:52 a.m.",
+      "observed_behaviors": [
+        "durum_raporu",
+        "cevre_farkindaligi",
+        "inisiyatif"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-02",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 2,
+      "subtitle_reference": "Altyazı #132 | 00:10:03,269 --> 00:10:05,562",
+      "timecode": "00:10:03,269 --> 00:10:05,562",
+      "context": "Olay / Öncesi: Christine Everhart, Tony'yi ararken zırh odasının/atölyenin kilitli kapısına yaklaşır ve açmaya çalışır.",
+      "jarvis_utterance": "You are not authorized to access this area.",
+      "observed_behaviors": [
+        "erisim_kontrolu",
+        "guvenlik"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-03",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 3,
+      "subtitle_reference": "Altyazı #143 | 00:10:51,192 --> 00:10:54,444",
+      "timecode": "00:10:51,192 --> 00:10:54,444",
+      "context": "Tony Stark (Atölyede klasik arabası üzerinde çalışırken): \"Give me an exploded view.\" (Bana patlatılmış görünümü ver.)",
+      "jarvis_utterance": "The compression in cylinder three appears to be low.",
+      "observed_behaviors": [
+        "teshis",
+        "anomali_tespiti"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-04",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 4,
+      "subtitle_reference": "Altyazı #647 | 00:54:20,715 --> 00:54:24,134",
+      "timecode": "00:54:20,715 --> 00:54:24,134",
+      "context": "Tony Stark (Yeni Mark II zırhını tasarlamak üzere atölyesine inerken): \"Jarvis, you up?\" (Jarvis, uyanık mısın?)",
+      "jarvis_utterance": "For you, sir, always.",
+      "observed_behaviors": [
+        "iliski_surekliligi",
+        "kisa_kabul"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-05",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 5,
+      "subtitle_reference": "Altyazı #649 | 00:54:29,474 --> 00:54:33,185",
+      "timecode": "00:54:29,474 --> 00:54:33,185",
+      "context": "Tony Stark: \"I'd like to open a new project file, index as Mark II.\" (Yeni bir proje dosyası açmak istiyorum, Mark II olarak indeksle.)",
+      "jarvis_utterance": "Shall I store this on the Stark Industries Central Database?",
+      "observed_behaviors": [
+        "proje_yonetimi",
+        "depolama_tercihi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-06",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 6,
+      "subtitle_reference": "Altyazı #652 | 00:54:38,858 --> 00:54:41,568",
+      "timecode": "00:54:38,858 --> 00:54:41,568",
+      "context": "Tony Stark: \"Till further notice, why don't we just keep everything on my private server?\" (İkinci bir emre kadar her şeyi özel sunucumda tutalım.)",
+      "jarvis_utterance": "Working on a secret project, are we, sir?",
+      "observed_behaviors": [
+        "mahremiyet",
+        "baglamsal_mizah"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-07",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 7,
+      "subtitle_reference": "Altyazı #676 - 677 | 00:57:33,283 --> 00:57:36,535",
+      "timecode": "00:57:33,283 --> 00:57:36,535",
+      "context": "Tony Stark (Atölyede uçuş stabilizatörünü test ederken Jarvis'in bildirim sesini duyar): \"Yeah, everything's... What?\" (Evet, her şey... Ne var?)",
+      "jarvis_utterance": "Obadiah's upstairs. What would you like me to tell him?",
+      "observed_behaviors": [
+        "proaktif_bildirim",
+        "ziyaretci_yonetimi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi",
+      "attribution_review": {
+        "durum": "tartismali",
+        "dogrulama": "dogrulanamadi",
+        "not": "İkinci okuma bu cümleyi Pepper'a atfediyor (ön adla 'Obadiah' denmesi J.A.R.V.I.S.'in resmî hitap alışkanlığına uymuyor). Wikiquote sayfasında satır bulunamadı; IMDb erişime kapalı. Konuşmacı kanıtlanana kadar J.A.R.V.I.S. davranış kanıtı sayılmaz.",
+        "kaynaklar": []
+      }
+    },
+    {
+      "id": "IM1-08",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 8,
+      "subtitle_reference": "Altyazı #734 | 01:01:16,422 --> 01:01:19,341",
+      "timecode": "01:01:16,422 --> 01:01:19,341",
+      "context": "Tony Stark (Mark II zırhını ilk kez tamamen giyip kaskı kapattıktan sonra): \"Jarvis, are you there?\" (Jarvis, orada mısın?)",
+      "jarvis_utterance": "At your service, sir.",
+      "observed_behaviors": [
+        "hazirlik_durumu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-09",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 9,
+      "subtitle_reference": "Altyazı #735 | 01:01:19,425 --> 01:01:21,677",
+      "timecode": "01:01:19,425 --> 01:01:21,677",
+      "context": "Tony Stark: \"Engage Heads Up Display.\" (Baş üstü ekranını devreye sok.)",
+      "jarvis_utterance": "Check.",
+      "observed_behaviors": [
+        "kisa_kabul"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-10",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 10,
+      "subtitle_reference": "Altyazı #737 | 01:01:23,888 --> 01:01:25,347",
+      "timecode": "01:01:23,888 --> 01:01:25,347",
+      "context": "Tony Stark: \"Import all preferences from home interface.\" (Ev arayüzündeki tüm tercihleri içe aktar.)",
+      "jarvis_utterance": "Will do, sir.",
+      "observed_behaviors": [
+        "tercih_surekliligi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-11",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 11,
+      "subtitle_reference": "Altyazı #739 | 01:01:33,398 --> 01:01:36,900",
+      "timecode": "01:01:33,398 --> 01:01:36,900",
+      "context": "Tony Stark: \"All right, what do you say?\" (Pekala, ne diyorsun?)",
+      "jarvis_utterance": "I have indeed been uploaded, sir. We're online and ready.",
+      "observed_behaviors": [
+        "sistem_hazirligi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-12",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 12,
+      "subtitle_reference": "Altyazı #741 | 01:01:38,695 --> 01:01:41,697",
+      "timecode": "01:01:38,695 --> 01:01:41,697",
+      "context": "Tony Stark: \"Can we start the virtual walk-around?\" (Sanal çevre kontrolünü başlatabilir miyiz?)",
+      "jarvis_utterance": "Importing preferences and calibrating virtual environment.",
+      "observed_behaviors": [
+        "gorev_yurutme",
+        "kalibrasyon"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-13",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 13,
+      "subtitle_reference": "Altyazı #743 | 01:01:43,157 --> 01:01:44,700",
+      "timecode": "01:01:43,157 --> 01:01:44,700",
+      "context": "Tony Stark: \"Do a check on control surfaces.\" (Kontrol yüzeylerini bir kontrol et.)",
+      "jarvis_utterance": "As you wish.",
+      "observed_behaviors": [
+        "talimat_kabul"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-14",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 14,
+      "subtitle_reference": "Altyazı #744 | 01:02:06,597 --> 01:02:09,141",
+      "timecode": "01:02:06,597 --> 01:02:09,141",
+      "context": "Olay / Öncesi: Zırhın kanatçıkları ve dış yüzey mekanizmaları açılıp kapanarak testini tamamlar.",
+      "jarvis_utterance": "Test complete. Preparing to power down and begin diagnostics.",
+      "observed_behaviors": [
+        "tamamlanma_raporu",
+        "sonraki_adim"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-15",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 15,
+      "subtitle_reference": "Altyazı #747 - 748 | 01:02:13,813 --> 01:02:17,566",
+      "timecode": "01:02:13,813 --> 01:02:17,566",
+      "context": "Tony Stark: \"Do a weather and ATC check. Start listening in on ground control.\" (Hava durumu ve hava trafik kontrolünü yap. Yer kontrolünü dinlemeye başla.)",
+      "jarvis_utterance": "Sir, there are still terabytes of calculations needed before an actual flight is...",
+      "observed_behaviors": [
+        "risk_uyarisi",
+        "hazirlik_eksigi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-16",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 16,
+      "subtitle_reference": "Altyazı #754 | 01:03:22,340 --> 01:03:26,134",
+      "timecode": "01:03:22,340 --> 01:03:26,134",
+      "context": "Tony Stark (Test uçuşunda gökyüzüne doğru yükselirken): \"All right, let's see what this thing can do. What's SR-71's record?\" (Pekala, bakalım bu şey neler yapabiliyor. SR-71'in rekoru nedir?)",
+      "jarvis_utterance": "The altitude record for fixed wing flight is 85,000 feet, sir.",
+      "observed_behaviors": [
+        "bilgi_getirme",
+        "olculu_cevap"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-17",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 17,
+      "subtitle_reference": "Altyazı #756 | 01:03:32,391 --> 01:03:36,019",
+      "timecode": "01:03:32,391 --> 01:03:36,019",
+      "context": "Tony Stark (85.000 feet rekorunu kırmak için tırmanmaya devam ederken): \"Records are made to be broken! Come on!\" (Rekorlar kırılmak içindir! Hadi!)",
+      "jarvis_utterance": "Sir, there is a potentially fatal buildup of ice occurring.",
+      "observed_behaviors": [
+        "kritik_risk_uyarisi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-18",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 18,
+      "subtitle_reference": "Altyazı #764 - 766 | 01:06:12,551 --> 01:06:18,181",
+      "timecode": "01:06:12,551 --> 01:06:18,181",
+      "context": "Tony Stark (Donma tehlikesi atlattıktan sonra atölyede sesli not alırken): \"Hull pressurization is problematic. I'm thinking icing is the probable factor.\" (Gövde basınçlandırması sorunlu. Buzlanmanın muhtemel etken olduğunu düşünüyorum.)",
+      "jarvis_utterance": "A very astute observation, sir. Perhaps, if you intend to visit other planets, we should improve the exosystems.",
+      "observed_behaviors": [
+        "analitik_ortaklik",
+        "baglamsal_mizah"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-19",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 19,
+      "subtitle_reference": "Altyazı #770 | 01:06:28,067 --> 01:06:29,317",
+      "timecode": "01:06:28,067 --> 01:06:29,317",
+      "context": "Tony Stark (Altın-titanyum alaşımı kullanmasını istedikten sonra): \"Got it?\" (Anladın mı?)",
+      "jarvis_utterance": "Yes.",
+      "observed_behaviors": [
+        "kisa_kabul"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi",
+      "attribution_review": {
+        "durum": "kaynak_celiskisi",
+        "dogrulama": "dogrulanamadi",
+        "not": "Aynı 'Yes' bir kayıtta J.A.R.V.I.S.'e, sonrakinde Tony'ye atfedilmiş (IM1-20 bağlamı). Olası sıra: Tony 'Got it?' > J.A.R.V.I.S. 'Yes.' > J.A.R.V.I.S. 'Shall I render...?' > Tony 'Yes.'. Sıra doğrulanmadı; sahne yalnızca kısa kabul örneği olarak kalır.",
+        "kaynaklar": []
+      }
+    },
+    {
+      "id": "IM1-20",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 20,
+      "subtitle_reference": "Altyazı #771 | 01:06:29,402 --> 01:06:31,736",
+      "timecode": "01:06:29,402 --> 01:06:31,736",
+      "context": "Tony Stark (Yeni alaşım talimatının ardından): \"Yes.\" (Jarvis'in onayından hemen sonra devam eder.)",
+      "jarvis_utterance": "Shall I render using proposed specifications?",
+      "observed_behaviors": [
+        "onay_noktasi",
+        "islem_onerisi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi",
+      "attribution_review": {
+        "durum": "kaynak_celiskisi",
+        "dogrulama": "dogrulanamadi",
+        "not": "IM1-19 ile birlikte konuşmacı/sıra çelişkisi var; 'Shall I render using proposed specifications?' cümlesi J.A.R.V.I.S.'e ait kalır, bağlam alanındaki 'Yes' sırası doğrulanmadı.",
+        "kaynaklar": []
+      }
+    },
+    {
+      "id": "IM1-21",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 21,
+      "subtitle_reference": "Altyazı #777 | 01:06:46,544 --> 01:06:49,045",
+      "timecode": "01:06:46,544 --> 01:06:49,045",
+      "context": "Tony Stark (Televizyonda kendi düzenlediği yardım galasının haberini görünce): \"Jarvis, we get an invite for that?\" (Jarvis, bunun için bir davetiye aldık mı?)",
+      "jarvis_utterance": "I have no record of an invitation, sir.",
+      "observed_behaviors": [
+        "hafiza",
+        "kayit_sinirini_bildirme"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-22",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 22,
+      "subtitle_reference": "Altyazı #783 | 01:07:04,270 --> 01:07:06,438",
+      "timecode": "01:07:04,270 --> 01:07:06,438",
+      "context": "Olay / Öncesi: Bilgisayar ekranında altın-titanyum alaşımlı Mark III zırhının 3 boyutlu modellemesi tamamlanır.",
+      "jarvis_utterance": "The render is complete.",
+      "observed_behaviors": [
+        "tamamlanma_raporu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-23",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 23,
+      "subtitle_reference": "Altyazı #785 | 01:07:08,274 --> 01:07:11,359",
+      "timecode": "01:07:08,274 --> 01:07:11,359",
+      "context": "Tony Stark (Tamamen altın rengindeki tasarıma bakıp): \"A little ostentatious, don't you think?\" (Biraz gösterişli, sence de öyle değil mi?)",
+      "jarvis_utterance": "What was I thinking? You're usually so discreet.",
+      "observed_behaviors": [
+        "baglamsal_mizah",
+        "tutarsizlik_yakalama"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-24",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 24,
+      "subtitle_reference": "Altyazı #787 | 01:07:15,698 --> 01:07:18,616",
+      "timecode": "01:07:15,698 --> 01:07:18,616",
+      "context": "Tony Stark: \"Tell you what. Throw a little hot-rod red in there.\" (Sana ne diyeceğim. Şuraya biraz modifiye araba kırmızısı at.)",
+      "jarvis_utterance": "Yes, that should help you keep a low profile.",
+      "observed_behaviors": [
+        "baglamsal_mizah"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-25",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 25,
+      "subtitle_reference": "Altyazı #788 | 01:07:21,787 --> 01:07:23,663",
+      "timecode": "01:07:21,787 --> 01:07:23,663",
+      "context": "Olay / Öncesi: Kırmızı ve altın renkli Mark III zırhının yeni görselleştirmesi tamamlanır.",
+      "jarvis_utterance": "The render is complete.",
+      "observed_behaviors": [
+        "tamamlanma_raporu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-26",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 26,
+      "subtitle_reference": "Altyazı #790 - 791 | 01:07:26,125 --> 01:07:30,962",
+      "timecode": "01:07:26,125 --> 01:07:30,962",
+      "context": "Tony Stark (Galaya gitmek üzere hazırlanırken): \"Hey, I like it. Fabricate it. Paint it.\" (Hey, beğendim. Üret şunu. Boya.)",
+      "jarvis_utterance": "Commencing automated assembly. Estimated completion time is five hours.",
+      "observed_behaviors": [
+        "gorev_yurutme",
+        "sure_tahmini"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-27",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 27,
+      "subtitle_reference": "Altyazı #1024 - 1025 | 01:25:06,351 --> 01:25:12,106",
+      "timecode": "01:25:06,351 --> 01:25:12,106",
+      "context": "Tony Stark (Gulmira'daki çatışmadan hasarlı zırhla dönüp çıkarırken sıkışınca): \"Hey!\" (Hey!)",
+      "jarvis_utterance": "It is a tight fit, sir. Sir, the more you struggle, the more this is going to hurt.",
+      "observed_behaviors": [
+        "teshis",
+        "fiziksel_guvenlik"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-28",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 28,
+      "subtitle_reference": "Altyazı #1028 | 01:25:19,114 --> 01:25:22,866",
+      "timecode": "01:25:19,114 --> 01:25:22,866",
+      "context": "Tony Stark (Zırh çıkarma mekanizması kolunu sıkıştırırken): \"I really should be able to...\" (Aslında bunu yapabilmem lazım...)",
+      "jarvis_utterance": "Please, try not to move, sir.",
+      "observed_behaviors": [
+        "anlik_guvenlik_yonlendirmesi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-29",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 29,
+      "subtitle_reference": "Altyazı #1192 - 1193 | 01:44:35,143 --> 01:44:40,231",
+      "timecode": "01:44:35,143 --> 01:44:40,231",
+      "context": "Tony Stark (Obadiah göğsündeki yeni reaktörü çaldığı için eski/zayıf Mark I reaktörüyle zırhı giyip havalanırken): \"How do you think the Mark I chest piece is going to hold up?\" (Sence Mark I göğüs parçası ne kadar dayanacak?)",
+      "jarvis_utterance": "The suit's at 48% power and falling, sir. That chest piece was never designed for sustained flight.",
+      "observed_behaviors": [
+        "telemetri",
+        "risk_uyarisi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-30",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 30,
+      "subtitle_reference": "Altyazı #1206 | 01:45:59,978 --> 01:46:02,104",
+      "timecode": "01:45:59,978 --> 01:46:02,104",
+      "context": "Tony Stark (Otobandaki dövüşte sivilleri kurtarmak için enerjiyi göğüs ışınına yönlendirir): \"Divert power to chest RT.\" (Gücü göğüs reaktörüne yönlendir.)",
+      "jarvis_utterance": "Power reduced to 19%.",
+      "observed_behaviors": [
+        "kaynak_durumu_raporu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-31",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 31,
+      "subtitle_reference": "Altyazı #1215 | 01:47:24,896 --> 01:47:26,856",
+      "timecode": "01:47:24,896 --> 01:47:26,856",
+      "context": "Obadiah Stane (Iron Monger zırhının roketlerini ateşleyip havalanarak Tony'yi yakalar): \"I've made some upgrades of my own!\" (Ben de kendimce bazı geliştirmeler yaptım!)",
+      "jarvis_utterance": "Sir, it appears that his suit can fly.",
+      "observed_behaviors": [
+        "tehdit_farkindaligi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-32",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 32,
+      "subtitle_reference": "Altyazı #1217 | 01:47:28,692 --> 01:47:30,985",
+      "timecode": "01:47:28,692 --> 01:47:30,985",
+      "context": "Tony Stark: \"Duly noted. Take me to maximum altitude.\" (Not edildi. Beni maksimum irtifaya çıkar.)",
+      "jarvis_utterance": "With only 15% power, the odds of reaching that...",
+      "observed_behaviors": [
+        "yapilabilirlik_degerlendirmesi",
+        "risk_uyarisi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-33",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 33,
+      "subtitle_reference": "Altyazı #1223 | 01:48:01,558 --> 01:48:03,476",
+      "timecode": "01:48:01,558 --> 01:48:03,476",
+      "context": "Olay / Öncesi: Tony, Obadiah'yı dondurmak için hızla gökyüzüne tırmanmaktadır.",
+      "jarvis_utterance": "Thirteen percent power, sir.",
+      "observed_behaviors": [
+        "telemetri",
+        "kritik_durum"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-34",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 34,
+      "subtitle_reference": "Altyazı #1224 | 01:48:07,481 --> 01:48:09,523",
+      "timecode": "01:48:07,481 --> 01:48:09,523",
+      "context": "Tony Stark (Tırmanmaya devam ederken): \"Climb!\" (Tırman!)",
+      "jarvis_utterance": "Eleven percent.",
+      "observed_behaviors": [
+        "telemetri"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-35",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 35,
+      "subtitle_reference": "Altyazı #1225 | 01:48:16,239 --> 01:48:18,365",
+      "timecode": "01:48:16,239 --> 01:48:18,365",
+      "context": "Tony Stark: \"Keep going!\" (Devam et!)",
+      "jarvis_utterance": "Seven percent power.",
+      "observed_behaviors": [
+        "telemetri"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-36",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 36,
+      "subtitle_reference": "Altyazı #1231 - 1232 | 01:48:54,778 --> 01:49:01,116",
+      "timecode": "01:48:54,778 --> 01:49:01,116",
+      "context": "Olay / Öncesi: Obadiah'nın zırhı donup düşmeye başlar; Tony'nin enerjisi ise kritik seviyeye iner.",
+      "jarvis_utterance": "Two percent. We are now running on emergency backup power.",
+      "observed_behaviors": [
+        "kriz_raporu",
+        "kritik_esik"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM1-37",
+      "film": "Iron Man",
+      "year": 2008,
+      "scene_number": 37,
+      "subtitle_reference": "Altyazı #1236 | 01:49:34,484 --> 01:49:38,612",
+      "timecode": "01:49:34,484 --> 01:49:38,612",
+      "context": "Tony Stark (Çatıdaki son dövüşte sistemleri kontrol ederken): \"Weapons status?\" (Silah durumu?)",
+      "jarvis_utterance": "Repulsors offline. Missiles offline.",
+      "observed_behaviors": [
+        "sistem_durumu_raporu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-01",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 1,
+      "subtitle_reference": "Zaman: 00:18:05,300 --> 00:18:17,730 (Altyazı No: 224-228)",
+      "timecode": "00:18:05,300 --> 00:18:17,730",
+      "context": "Tony Stark, Stark Expo açılışından ve Senato duruşmasından sonra evindeki atölyesine girer ve \"Wake up. Daddy's home.\" (Uyan bakalım. Babacık eve geldi.) der.",
+      "jarvis_utterance": "Welcome home, sir. Congratulations on the opening ceremonies. They were such a success, as was your Senate hearing. And may I say how refreshing it is to finally see you in a video with your clothing on, sir.",
+      "observed_behaviors": [
+        "kisisellestirme",
+        "iliski_surekliligi",
+        "baglamsal_mizah"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-02",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 2,
+      "subtitle_reference": "Zaman: 00:18:30,160 --> 00:18:34,250 (Altyazı No: 234)",
+      "timecode": "00:18:30,160 --> 00:18:34,250",
+      "context": "Tony, klorofil içeceğini göstererek \"How many ounces a day of this gobbledegook am I supposed to drink?\" (Bu saçmalıktan günde kaç ons içmem gerekiyor?) diye sorar.",
+      "jarvis_utterance": "We are up to 80 ounces a day to counteract the symptoms, sir.",
+      "observed_behaviors": [
+        "durum_takibi",
+        "sayisal_raporlama"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-03",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 3,
+      "subtitle_reference": "Zaman: 00:18:39,090 --> 00:18:51,640 (Altyazı No: 236-239)",
+      "timecode": "00:18:39,090 --> 00:18:51,640",
+      "context": "Tony, \"Check palladium levels.\" (Paladyum seviyelerini kontrol et.) talimatını verir.",
+      "jarvis_utterance": "Blood toxicity, 24%. It appears that the continued use of the Iron Man suit is accelerating your condition. Another core has been depleted.",
+      "observed_behaviors": [
+        "risk_analizi",
+        "olcum_raporu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-04",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 4,
+      "subtitle_reference": "Zaman: 00:18:56,690 --> 00:19:17,290 (Altyazı No: 241-246)",
+      "timecode": "00:18:56,690 --> 00:19:17,290",
+      "context": "Tony, tükenen çekirdeği çıkarırken \"God, they're running out quick.\" (Tanrım, çok çabuk tükeniyorlar.) der.",
+      "jarvis_utterance": "I have run simulations on every known element, and none can serve as a viable replacement for the palladium core. You are running out of both time and options. Unfortunately, the device that's keeping you alive is also killing you.",
+      "observed_behaviors": [
+        "simulasyon",
+        "kotu_haberi_dogrudan_verme"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-05",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 5,
+      "subtitle_reference": "Zaman: 00:19:18,790 --> 00:19:23,210 (Altyazı No: 247-248)",
+      "timecode": "00:19:18,790 --> 00:19:23,210",
+      "context": "Pepper Potts atölyeye doğru yaklaşmaktadır (Tony araya girip \"Mute.\" [Sesi kapat] der).",
+      "jarvis_utterance": "Miss Potts is approaching. I recommend that you inform her...",
+      "observed_behaviors": [
+        "proaktif_bildirim",
+        "sosyal_farkindalik"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-06",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 6,
+      "subtitle_reference": "Zaman: 00:47:16,840 --> 00:47:40,660 (Altyazı No: 604-610)",
+      "timecode": "00:47:16,840 --> 00:47:40,660",
+      "context": "Tony, Monako'da kendisine saldıran Ivan Vanko ve babası Anton Vanko hakkında araştırma yaptırmıştır.",
+      "jarvis_utterance": "Query complete, sir. Anton Vanko was a Soviet physicist who defected to the United States in 1963. However, he was accused of espionage and was deported in 1967. His son, Ivan, who is also a physicist, was convicted of selling Soviet-era weapons-grade plutonium to Pakistan, and served 15 years in Kopeisk prison. No further records exist.",
+      "observed_behaviors": [
+        "arka_plan_arastirmasi",
+        "kaynakli_ozet",
+        "veri_siniri"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-07",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 7,
+      "subtitle_reference": "Zaman: 01:02:57,410 --> 01:03:03,200 (Altyazı No: 799-800)",
+      "timecode": "01:02:57,410 --> 01:03:03,200",
+      "context": "Nick Fury, Rhodey'nin Mark II zırhını alıp götürmesine şaşırarak Tony'ye \"The little brother walked in there, kicked your ass and took your suit? Is that possible?\" (Küçük kardeş içeri daldı, seni patakladı ve zırhını aldı mı? Bu mümkün mü?) diye sorar.",
+      "jarvis_utterance": "Well, according to Mr. Stark's database security guidelines, there are redundancies to prevent unauthorised usage.",
+      "observed_behaviors": [
+        "erisim_kontrolu",
+        "guvenlik_politikasi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi",
+      "attribution_review": {
+        "durum": "jarvis_degil",
+        "dogrulama": "dogrulandi",
+        "not": "Konuşan Natasha Romanoff'tur, J.A.R.V.I.S. değildir. Sahne davranış kanıtı olarak kullanılmaz.",
+        "kaynaklar": [
+          "https://clip.cafe/iron-man-2-2010/youve-been-very-busy-s1/"
+        ]
+      }
+    },
+    {
+      "id": "IM2-08",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 8,
+      "subtitle_reference": "Zaman: 01:21:34,650 --> 01:21:38,190 (Altyazı No: 1113)",
+      "timecode": "01:21:34,650 --> 01:21:38,190",
+      "context": "Tony, 1974 Stark Expo maketini taratıp dijital bir tel kafes model oluşturmasını ister (\"Jarvis, could you kindly Vac-U-Form a digital wire frame? I need a manipulatable projection.\").",
+      "jarvis_utterance": "1974 Stark Expo model scan complete, sir.",
+      "observed_behaviors": [
+        "tamamlanma_raporu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-09",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 9,
+      "subtitle_reference": "Zaman: 01:21:42,240 --> 01:21:44,780 (Altyazı No: 1115)",
+      "timecode": "01:21:42,240 --> 01:21:44,780",
+      "context": "Tony, maketteki yapıları saydırır: \"How many buildings are there?\" (Orada kaç bina var?)",
+      "jarvis_utterance": "Am I to include the Belgian waffle stands?",
+      "observed_behaviors": [
+        "harfiyen_yorumlama",
+        "baglamsal_mizah"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-10",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 10,
+      "subtitle_reference": "Zaman: 01:22:20,360 --> 01:22:25,360 (Altyazı No: 1120)",
+      "timecode": "01:22:20,360 --> 01:22:25,360",
+      "context": "Tony, modeldeki yürüyüş yollarını kaldırır: \"Lose the footpaths. Get rid of them.\" (Yürüyüş yollarını kaldır. Onlardan kurtul.)",
+      "jarvis_utterance": "What is it you're trying to achieve, sir?",
+      "observed_behaviors": [
+        "amac_netlestirme",
+        "gereksiz_islemi_onleme"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-11",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 11,
+      "subtitle_reference": "Zaman: 01:23:24,800 --> 01:23:33,930 (Altyazı No: 1128, 1130)",
+      "timecode": "01:23:24,800 --> 01:23:33,930",
+      "context": "Tony, babası Howard Stark'ın Expo maketine gizlediği atom yapısını çözer (Tony araya girip \"Thanks, Dad.\" [Teşekkürler baba] der).",
+      "jarvis_utterance": "The proposed element should serve as a viable replacement for palladium. Unfortunately, it is impossible to synthesise.",
+      "observed_behaviors": [
+        "analiz",
+        "yapilabilirlik_siniri"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-12",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 12,
+      "subtitle_reference": "Zaman: 01:25:49,440 --> 01:25:52,070 (Altyazı No: 1154)",
+      "timecode": "01:25:49,440 --> 01:25:52,070",
+      "context": "Tony, yeni elementi sentezlemek için atölyesinde kendi parçacık hızlandırıcısını kurar ve çalıştırır.",
+      "jarvis_utterance": "Initialising prismatic accelerator.",
+      "observed_behaviors": [
+        "gorev_durumu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-13",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 13,
+      "subtitle_reference": "Zaman: 01:25:58,120 --> 01:26:00,580 (Altyazı No: 1155)",
+      "timecode": "01:25:58,120 --> 01:26:00,580",
+      "context": "Prizmatik hızlandırıcı çalışırken enerji seviyesi yükselir.",
+      "jarvis_utterance": "Approaching maximum power.",
+      "observed_behaviors": [
+        "canli_telemetri",
+        "esik_farkindaligi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-14",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 14,
+      "subtitle_reference": "Zaman: 01:27:05,850 --> 01:27:12,030 (Altyazı No: 1157-1158)",
+      "timecode": "01:27:05,850 --> 01:27:12,030",
+      "context": "Hızlandırıcı işlemi tamamlanır ve yeni element sentezlenir; Tony \"That was easy.\" (Bu kolay oldu.) der.",
+      "jarvis_utterance": "Congratulations, sir. You have created a new element.",
+      "observed_behaviors": [
+        "sonuc_raporu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-15",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 15,
+      "subtitle_reference": "Zaman: 01:27:19,990 --> 01:27:26,500 (Altyazı No: 1159-1160)",
+      "timecode": "01:27:19,990 --> 01:27:26,500",
+      "context": "Tony, sentezlediği yeni üçgen çekirdeği göğsündeki yeni ark reaktörüne yerleştirir.",
+      "jarvis_utterance": "Sir, the reactor has accepted the modified core. I will begin running diagnostics.",
+      "observed_behaviors": [
+        "teshis_plani"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-16",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 16,
+      "subtitle_reference": "Zaman: 01:30:36,520 --> 01:30:38,360 (Altyazı No: 1212-1213)",
+      "timecode": "01:30:36,520 --> 01:30:38,360",
+      "context": "Tony, Dummy robotuna etrafı toplamasını söylerken gelen bir aramayı fark eder (\"You know I don't...\").",
+      "jarvis_utterance": "Incoming call with a blocked number, sir.",
+      "observed_behaviors": [
+        "olay_algilama",
+        "proaktif_bildirim"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-17",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 17,
+      "subtitle_reference": "Zaman: 01:31:00,670 --> 01:31:02,010 (Altyazı No: 1221)",
+      "timecode": "01:31:00,670 --> 01:31:02,010",
+      "context": "Arayan kişinin Ivan Vanko olduğunu anlayan Tony, \"Trace him.\" (İzini sür.) emrini verir.",
+      "jarvis_utterance": "Sir.",
+      "observed_behaviors": [
+        "kisa_kabul"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-18",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 18,
+      "subtitle_reference": "Zaman: 01:31:07,010 --> 01:31:11,220 (Altyazı No: 1224)",
+      "timecode": "01:31:07,010 --> 01:31:11,220",
+      "context": "Tony, konum tespiti için sorar: \"Jarvis, where is he?\" (Jarvis, nerede?)",
+      "jarvis_utterance": "Accessing the Oracle grid. Eastern Seaboard.",
+      "observed_behaviors": [
+        "konum_bilgisi",
+        "arac_kullanimi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-19",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 19,
+      "subtitle_reference": "Zaman: 01:31:21,320 --> 01:31:24,990 (Altyazı No: 1228-1229)",
+      "timecode": "01:31:21,320 --> 01:31:24,990",
+      "context": "Vanko, 40 dakika içinde intikamını alacağını söylerken Tony \"Sounds good. Let's get together and hash it out.\" (Kulağa hoş geliyor. Bir araya gelip şu işi çözelim.) diyerek onu telefonda tutar.",
+      "jarvis_utterance": "Tri-State area. Manhattan and outlying boroughs.",
+      "observed_behaviors": [
+        "konum_raporu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-20",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 20,
+      "subtitle_reference": "Zaman: 01:31:29,780 --> 01:31:31,790 (Altyazı No: 1231)",
+      "timecode": "01:31:29,780 --> 01:31:31,790",
+      "context": "Vanko, \"I hope you're ready.\" (Umarım hazırsındır.) deyip telefonu kapatır.",
+      "jarvis_utterance": "Call trace incomplete.",
+      "observed_behaviors": [
+        "islem_basarisizligi",
+        "durustluk"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-21",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 21,
+      "subtitle_reference": "Zaman: 01:31:42,340 --> 01:31:50,470 (Altyazı No: 1232, 1234)",
+      "timecode": "01:31:42,340 --> 01:31:50,470",
+      "context": "Tony, yeni çekirdek tam test edilmeden Mark VI zırhının hazırlanmasını emreder (\"You want to run some tests, run them. And assemble the suit while you're at it. Put it together now.\").",
+      "jarvis_utterance": "Sir... We are unclear as to the effects...",
+      "observed_behaviors": [
+        "risk_uyarisi",
+        "belirsizlik_bildirimi",
+        "kullanici_kararina_saygi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-22",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 22,
+      "subtitle_reference": "Zaman: 01:36:57,400 --> 01:37:00,610 (Altyazı No: 1295)",
+      "timecode": "01:36:57,400 --> 01:37:00,610",
+      "context": "Stark Expo'da Vanko tarafından uzaktan kontrol edilen War Machine zırhı Tony'ye nişan alınca Tony, \"Jarvis, break in. I need to own him.\" (Jarvis, sisteme sız. Onu kontrol etmem gerek.) der.",
+      "jarvis_utterance": "Yes, sir.",
+      "observed_behaviors": [
+        "talimat_kabul"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-23",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 23,
+      "subtitle_reference": "Zaman: 01:38:28,870 --> 01:38:31,870 (Altyazı No: 1323)",
+      "timecode": "01:38:28,870 --> 01:38:31,870",
+      "context": "Tony, uçarken JARVIS'e sistem sızma durumunu sorar: \"How are we doing, Jarvis?\" (Durum nedir, Jarvis?)",
+      "jarvis_utterance": "Remote reboot unsuccessful.",
+      "observed_behaviors": [
+        "basarisizlik_raporu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-24",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 24,
+      "subtitle_reference": "Zaman: 01:42:26,610 --> 01:42:31,360 (Altyazı No: 1347-1348)",
+      "timecode": "01:42:26,610 --> 01:42:31,360",
+      "context": "Tony, peşindeki Hammer dronlarını atlatmaya çalışırken dronların iletişim protokolünü inceler.",
+      "jarvis_utterance": "Each set of drones is communicating in its own unique language.",
+      "observed_behaviors": [
+        "desen_analizi",
+        "protokol_analizi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM2-25",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 25,
+      "subtitle_reference": "Zaman: 01:45:00,720 --> 01:45:07,930 (Altyazı No: 1363-1364)",
+      "timecode": "01:45:00,720 --> 01:45:07,930",
+      "context": "Natasha Romanoff, Hammer tesisinden Rhodey'nin zırhını yeniden başlatır ve Tony'ye \"You got your best friend back.\" (En iyi dostunu geri aldın.) der.",
+      "jarvis_utterance": "Thank you very much, Agent Romanoff. Well done with the new chest piece. I am reading significantly higher output and your vitals all look promising.",
+      "observed_behaviors": [
+        "diplomasi",
+        "sayisal_durum_raporu",
+        "takdir"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi",
+      "attribution_review": {
+        "durum": "jarvis_degil",
+        "dogrulama": "dogrulandi",
+        "not": "Wikiquote dökümünde 'Thank you very much, Agent Romanov.' Tony'ye, 'Well done with the new chest piece. I'm reading significantly higher output...' Natasha'ya aittir. Sahne J.A.R.V.I.S. kanıtı olarak kullanılmaz.",
+        "kaynaklar": [
+          "https://en.wikiquote.org/wiki/Iron_Man_2"
+        ]
+      }
+    },
+    {
+      "id": "IM2-26",
+      "film": "Iron Man 2",
+      "year": 2010,
+      "scene_number": 26,
+      "subtitle_reference": "Zaman: 01:48:59,370 --> 01:49:06,170 (Altyazı No: 1428-1430)",
+      "timecode": "01:48:59,370 --> 01:49:06,170",
+      "context": "Tony ve Rhodey, tüm Hammer dronlarını yok ettikten sonra Natasha parkı tahliye planını koordine eder. O sırada Vanko kendi zırhıyla (Whiplash Mark II) yaklaşmaktadır.",
+      "jarvis_utterance": "Heads up. You got one more drone incoming. This one looks different. The repulsor signature is significantly higher.",
+      "observed_behaviors": [
+        "proaktif_tehdit_uyarisi",
+        "anomali_tespiti"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi",
+      "attribution_review": {
+        "durum": "tartismali",
+        "dogrulama": "dogrulanamadi",
+        "not": "İkinci okuma bu satırı Natasha'ya atfetmeyi olası görüyor (üslup: 'Heads up', 'You got'). Wikiquote sayfasında satır bulunamadı. Konuşmacı kanıtlanana kadar J.A.R.V.I.S. davranış kanıtı sayılmaz.",
+        "kaynaklar": []
+      }
+    },
+    {
+      "id": "IM3-01",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 1,
+      "subtitle_reference": "Altyazı No: 84, 86-87 | Zaman: 00:04:54,343 --> 00:05:08,100",
+      "timecode": "00:04:54,343 --> 00:05:08,100",
+      "context": "Tony Stark, zırhı doğrudan vücuduna çağırabilmek için koluna mikro tekrarlayıcı (micro-repeater) çipler enjekte etmeye hazırlanırken.",
+      "jarvis_utterance": "Sir, please may I request just a few hours to calibrate - / As you wish, sir. I've also prepared a safety briefing for you to entirely ignore.",
+      "observed_behaviors": [
+        "kalibrasyon_risk_uyarisi",
+        "inisiyatif",
+        "baglamsal_mizah"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-02",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 2,
+      "subtitle_reference": "Altyazı No: 95 | Zaman: 00:05:25,232 --> 00:05:28,594",
+      "timecode": "00:05:25,232 --> 00:05:28,594",
+      "context": "Tony Stark, robotu Dummy'ye yerdeki kanı temizlemesini söyledikten hemen sonra yeni Mark 42 zırhını test etmeye başlarken.",
+      "jarvis_utterance": "Sir, may I remind you that you've been awake for nearly 72 hours.",
+      "observed_behaviors": [
+        "kullanici_durumu_takibi",
+        "saglik_farkindaligi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-03",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 3,
+      "subtitle_reference": "Altyazı No: 111-112 | Zaman: 00:07:28,724 --> 00:07:36,007",
+      "timecode": "00:07:28,724 --> 00:07:36,007",
+      "context": "Mark 42 zırhının son parçası (maske) Tony'ye hızla çarpıp Tony yere devrildikten sonra Tony 'I'm the best.' (Ben en iyisiyim) dediğinde.",
+      "jarvis_utterance": "As always sir, a great pleasure watching you work.",
+      "observed_behaviors": [
+        "baglam_hafizasi",
+        "baglamsal_mizah"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi",
+      "attribution_review": {
+        "durum": "kismen_jarvis",
+        "dogrulama": "dogrulandi",
+        "not": "'I guess 72 hours is a long time between siestas.' cümlesini Tony söyler (sahne sayfasında TONY etiketli). Yalnızca ilk cümle J.A.R.V.I.S.'e atfedilebilir; sayfa ilk cümleye konuşmacı etiketi vermez. Bağlam hafızası ve mizah kanıtı olarak kullanılmaz.",
+        "kaynaklar": [
+          "https://clip.cafe/iron-man-3-2013/lt-i-gt-as-always-sir-a-great-pleasure-watching-you-work-lt-i-gt-lt-i-gt-i-guess-72-hours-is-a-long/"
+        ],
+        "etkilenen_davranislar": [
+          "baglam_hafizasi",
+          "baglamsal_mizah"
+        ]
+      },
+      "transcription_note": "İkinci cümle ('I guess 72 hours is a long time between siestas.') Tony'ye aittir; yalnızca ilk cümle J.A.R.V.I.S. ifadesi olarak kaydedildi."
+    },
+    {
+      "id": "IM3-04",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 4,
+      "subtitle_reference": "Altyazı No: 187, 189 | Zaman: 00:11:39,330 --> 00:11:49,186",
+      "timecode": "00:11:39,330 --> 00:11:49,186",
+      "context": "Tony Stark, küçük bir kızın çizimini imzalarken New York olayları hatırlatılınca panik atak geçirip zırhının içine kaçtığında. Tony: 'Check the heart, check the, check the, is it the brain?' (Kalbi kontrol et, beyni mi?)",
+      "jarvis_utterance": "No sign of cardiac anomaly or unusual brain activity. / My diagnosis is that you've experienced a severe anxiety attack.",
+      "observed_behaviors": [
+        "kriz_degerlendirmesi",
+        "olcum_raporu",
+        "tani_sinirini_koruma"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-05",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 5,
+      "subtitle_reference": "Altyazı No: 432-434 | Zaman: 00:29:34,460 --> 00:29:44,489",
+      "timecode": "00:29:34,460 --> 00:29:44,489",
+      "context": "Happy Hogan'ın Mandarin saldırısında yaralanmasının ardından Tony Stark atölyesine inip olay yerini incelemeye başladığında.",
+      "jarvis_utterance": "I've compiled a Mandarin database for you, sir. Drawn from S.H.I.E.L.D., F.B.I. and C.I.A. intercepts. Initiating virtual crimescene reconstruction.",
+      "observed_behaviors": [
+        "proaktif_arastirma",
+        "veri_derleme",
+        "simulasyon"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-06",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 6,
+      "subtitle_reference": "Altyazı No: 441-443 | Zaman: 00:30:04,251 --> 00:30:15,946",
+      "timecode": "00:30:04,251 --> 00:30:15,946",
+      "context": "Tony Stark, sanal olay yeri simülasyonunda Mandarin saldırısındaki patlamanın merkezine yaklaşırken.",
+      "jarvis_utterance": "The heat from the blast was in excess of 3000 degrees Celsius. Any subjects within 12.5 yards were vaporized instantly. No bomb parts found in a 3-mile radius of the Chinese theatre.",
+      "observed_behaviors": [
+        "sayisal_raporlama",
+        "mekansal_risk_analizi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-07",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 7,
+      "subtitle_reference": "Altyazı No: 446 | Zaman: 00:30:51,356 --> 00:30:54,815",
+      "timecode": "00:30:51,356 --> 00:30:54,815",
+      "context": "Tony Stark, Mandarin'in önceki bombalı saldırılarını incelerken: 'Any military victims?' (Herhangi bir askeri kurban var mı?)",
+      "jarvis_utterance": "Not according to public records, sir.",
+      "observed_behaviors": [
+        "kaynak_guvenilirligi",
+        "kanit_siniri"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-08",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 8,
+      "subtitle_reference": "Altyazı No: 448-449 | Zaman: 00:30:58,888 --> 00:31:06,664",
+      "timecode": "00:30:58,888 --> 00:31:06,664",
+      "context": "Tony Stark: 'Bring up the thermogenic signatures again, factor in 3000 degrees.' (Termojenik imzaları tekrar getir, 3000 dereceyi hesaba kat.)",
+      "jarvis_utterance": "The oracle cloud has completed analysis. Accessing satellites and plotting the last 12 months of thermogenic occurrences now.",
+      "observed_behaviors": [
+        "analitik_is_akisi",
+        "veri_birlestirme"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-09",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 9,
+      "subtitle_reference": "Altyazı No: 453-454, 456 | Zaman: 00:31:25,013 --> 00:31:37,516",
+      "timecode": "00:31:25,013 --> 00:31:37,516",
+      "context": "Tony Stark, haritada Mandarin saldırıları dışındaki bir patlamayı işaret edip 'That. You sure that's not one of his?' (Şu. Onun saldırılarından biri olmadığına emin misin?) diye sorduğunda.",
+      "jarvis_utterance": "It predates any known Mandarin attack. The incident was the use of a bomb to assist a suicide. / The heat signature is remarkably similar. 3000 degrees Celsius.",
+      "observed_behaviors": [
+        "karsilastirmali_analiz",
+        "cikarim"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-10",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 10,
+      "subtitle_reference": "Altyazı No: 459 | Zaman: 00:31:43,602 --> 00:31:45,717",
+      "timecode": "00:31:43,602 --> 00:31:45,717",
+      "context": "Tony Stark: 'Ever been to Tennessee, Jarvis?' (Hiç Tennessee'ye gittin mi Jarvis?)",
+      "jarvis_utterance": "Creating a flight plan for Tennessee.",
+      "observed_behaviors": [
+        "niyet_cikarimi",
+        "on_hazirlik"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-11",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 11,
+      "subtitle_reference": "Altyazı No: 462 | Zaman: 00:31:59,457 --> 00:32:04,508",
+      "timecode": "00:31:59,457 --> 00:32:04,508",
+      "context": "Malibu'daki malikanenin kapı zili çaldığında Tony Stark: 'Come on, I threatened a terrorist. Who is that?' (Hadi ama, bir teröristi tehdit ettim. Gelen kim?)",
+      "jarvis_utterance": "There's only so much I can do, sir, when you give the world's press your home address.",
+      "observed_behaviors": [
+        "baglamsal_mizah"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-12",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 12,
+      "subtitle_reference": "Altyazı No: 467 | Zaman: 00:32:31,270 --> 00:32:33,712",
+      "timecode": "00:32:31,270 --> 00:32:33,712",
+      "context": "Kapıya gelen Maya Hansen'a Tony Stark: 'Don't take it personally, I don't remember what I had for breakfast.' (Kişisel algılama, kahvaltıda ne yediğimi bile hatırlamıyorum.)",
+      "jarvis_utterance": "Gluten-free waffles, sir.",
+      "observed_behaviors": [
+        "kisisel_hafiza"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-13",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 13,
+      "subtitle_reference": "Altyazı No: 507 | Zaman: 00:35:53,845 --> 00:35:55,665",
+      "timecode": "00:35:53,845 --> 00:35:55,665",
+      "context": "Malibu'daki ev füze saldırısıyla yıkılırken Tony Stark zırhı Pepper Potts'a yönlendirip onu enkazdan çıkardıktan sonra.",
+      "jarvis_utterance": "Sir, Miss Potts is clear of the structure.",
+      "observed_behaviors": [
+        "ucuncu_kisi_guvenligi",
+        "durum_bildirimi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-14",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 14,
+      "subtitle_reference": "Altyazı No: 509, 511 | Zaman: 00:36:30,503 --> 00:36:53,307",
+      "timecode": "00:36:30,503 --> 00:36:53,307",
+      "context": "Enkazla birlikte denize düşen Tony Stark, helikopterlerin saldırısı altındayken: 'Jarvis, where's my flight power?' (Jarvis, uçuş gücüm nerede?)",
+      "jarvis_utterance": "Working on it, sir. This is a prototype. / Sir, the suit is not combat-ready.",
+      "observed_behaviors": [
+        "yetenek_siniri",
+        "risk_uyarisi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-15",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 15,
+      "subtitle_reference": "Altyazı No: 514-518 | Zaman: 00:38:58,500 --> 00:39:43,445",
+      "timecode": "00:38:58,500 --> 00:39:43,445",
+      "context": "Tony Stark, enkazın altında su yutup bilincini kaybetmek üzereyken mekanik kol onu kurtardığında ve zırh havalandığında.",
+      "jarvis_utterance": "Sir, take a deep breath. / Flight power restored. / Sir. Sir! / That's the emergency alert triggered by the power dropping below 5%.",
+      "observed_behaviors": [
+        "kriz_iletisimi",
+        "acil_durum_bildirimi",
+        "kisa_komut"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-16",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 16,
+      "subtitle_reference": "Altyazı No: 520, 524-525, 527, 531 | Zaman: 00:40:23,150 --> 00:41:05,155",
+      "timecode": "00:40:23,150 --> 00:41:05,155",
+      "context": "Zırh karlı bir araziye çakıldığında Tony Stark: 'Snow? Where are we, upstate?' (Kar mı? Neredeyiz, eyaletin kuzeyinde mi?)",
+      "jarvis_utterance": "We are 5 miles outside of Rose Hills, Tennessee. / I prepared a flight plan. This was the location. / I think I may be malfunctioning, sir. / I actually think I need to sleep now, sir.",
+      "observed_behaviors": [
+        "konum_farkindaligi",
+        "on_hazirlik",
+        "oz_denetim",
+        "ariza_seffafligi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-17",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 17,
+      "subtitle_reference": "Altyazı No: 535 | Zaman: 00:41:35,788 --> 00:41:39,775",
+      "timecode": "00:41:35,788 --> 00:41:39,775",
+      "context": "Zırh tamamen kapandıktan sonra kaskın içinden Pepper Potts'un telesekreterine bırakılan otomatik mesaj kaydı.",
+      "jarvis_utterance": "Stark Secure Server: Now transferring to all known receivers.",
+      "observed_behaviors": [
+        "guvenli_veri_aktarimi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi",
+      "attribution_review": {
+        "durum": "tartismali",
+        "dogrulama": "dogrulanamadi",
+        "not": "İkinci okuma IMDb'nin konuşanı 'Operator' (otomatik sistem sesi) olarak etiketlediğini bildiriyor; IMDb bu ortamdan okunamadı. Sahne zaten otomatik mesaj kaydı olarak tanımlı; J.A.R.V.I.S. kişiliği kanıtı olarak kullanılmaz, yalnızca 'güvenli aktarım duyurusu' örneği olarak kalır.",
+        "kaynaklar": []
+      }
+    },
+    {
+      "id": "IM3-18",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 18,
+      "subtitle_reference": "Altyazı No: 596 | Zaman: 00:46:15,665 --> 00:46:18,906",
+      "timecode": "00:46:15,665 --> 00:46:18,906",
+      "context": "Pepper Potts, Malibu'daki malikanenin enkazında sağlam kalan kaskı bulup taktığında otomatik mesaj oynatılırken.",
+      "jarvis_utterance": "Stark Secure Server. Retinal scan verified.",
+      "observed_behaviors": [
+        "kimlik_dogrulama"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-19",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 19,
+      "subtitle_reference": "Altyazı No: 878-881, 883 | Zaman: 01:07:15,871 --> 01:07:33,940",
+      "timecode": "01:07:15,871 --> 01:07:33,940",
+      "context": "Tony Stark, Harley'nin garajında şarj olan zırhtaki hasarlı J.A.R.V.I.S.'e telefonla bağlandığında: 'Jarvis, how are we?' (Jarvis, ne durumdayız?)",
+      "jarvis_utterance": "It's totally fine sir. I seem to do quite well for a stretch and then at the end of the sentence I say the wrong cranberry. / And sir, you were right. Once I factored in available AIM downlink facilities I was able to pinpoint the Mandarin's broadcast signal. / Actually, sir, it's in Miami.",
+      "observed_behaviors": [
+        "ariza_seffafligi",
+        "oz_denetim",
+        "hipotez_guncelleme",
+        "arastirma"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-20",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 20,
+      "subtitle_reference": "Altyazı No: 892-893 | Zaman: 01:07:58,234 --> 01:08:04,558",
+      "timecode": "01:07:58,234 --> 01:08:04,558",
+      "context": "Harley, zırhın şarj olmadığını söylediğinde J.A.R.V.I.S. araya girerek durumu düzeltir.",
+      "jarvis_utterance": "Actually, sir, it is charging, but the power source is questionable. It may not succeed in revitalizing the Mark 42.",
+      "observed_behaviors": [
+        "yanlis_algiyi_duzeltme",
+        "belirsizlik_bildirimi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-21",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 21,
+      "subtitle_reference": "Altyazı No: 1135-1137, 1139 | Zaman: 01:31:47,070 --> 01:31:56,736",
+      "timecode": "01:31:47,070 --> 01:31:56,736",
+      "context": "Tony Stark ve Rhodey, Başkana düzenlenecek suikastı önlemeye çalışırken Tony Malibu'daki zırhlarının durumunu sorar.",
+      "jarvis_utterance": "Sir, I have an update from Malibu. The cranes have finally arrived and the cellar doors are being cleared as we speak. / The armor is now at 92%.",
+      "observed_behaviors": [
+        "ilerleme_raporu",
+        "uzak_durum_takibi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-22",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 22,
+      "subtitle_reference": "Altyazı No: 1148-1149, 1151 | Zaman: 01:33:10,589 --> 01:33:17,913",
+      "timecode": "01:33:10,589 --> 01:33:17,913",
+      "context": "Eric Savin, Iron Patriot zırhıyla Air Force One uçağına sızıp saldırı başlattığında.",
+      "jarvis_utterance": "Sir. Air Force One's been compromised. Internal shots, temperature spikes. / Image coming through now, Sir.",
+      "observed_behaviors": [
+        "olay_uyarisi",
+        "coklu_sinyal"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-23",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 23,
+      "subtitle_reference": "Altyazı No: 1158-1159 | Zaman: 01:34:42,963 --> 01:34:48,866",
+      "timecode": "01:34:42,963 --> 01:34:48,866",
+      "context": "Air Force One patlayıp mürettebat gökyüzünde serbest düşüşe geçtiğinde Tony Stark: 'How many in the air?' (Havada kaç kişi var?)",
+      "jarvis_utterance": "Thirteen, sir. / Four, sir.",
+      "observed_behaviors": [
+        "dinamik_sayim_raporu"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi",
+      "attribution_review": {
+        "durum": "eksik_kayit",
+        "dogrulama": "dogrulanamadi",
+        "not": "İki cevap ('Thirteen, sir.' / 'Four, sir.') arasındaki Tony sorusu kayıtta eksik görünüyor. Sayım raporu örneği olarak kalır; ara soru doğrulanmadı.",
+        "kaynaklar": []
+      }
+    },
+    {
+      "id": "IM3-24",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 24,
+      "subtitle_reference": "Altyazı No: 1171, 1173, 1175-1177 | Zaman: 01:35:42,580 --> 01:36:13,140",
+      "timecode": "01:35:42,580 --> 01:36:13,140",
+      "context": "Tony Stark, havada düşen 13 kişiyi birbirine tutundurarak ('Barrel of Monkeys') kurtarırken J.A.R.V.I.S. irtifayı bildirir.",
+      "jarvis_utterance": "18,000 feet. / 10,000 feet. / 6,000 feet. / 1000 feet. / 400 feet. 200 feet, sir.",
+      "observed_behaviors": [
+        "canli_telemetri",
+        "kisa_raporlama"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-25",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 25,
+      "subtitle_reference": "Altyazı No: 1190 | Zaman: 01:37:06,828 --> 01:37:10,870",
+      "timecode": "01:37:06,828 --> 01:37:10,870",
+      "context": "Uzaktan kontrol edilen Mark 42 zırhı bir kamyona çarpıp parçalandıktan sonra Tony Stark: 'Uh, say Jarvis, is it that time?' (Söyle bakalım Jarvis, vakti geldi mi?)",
+      "jarvis_utterance": "The 'house party' protocol, sir?",
+      "observed_behaviors": [
+        "ortak_baglam",
+        "protokol_onayi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-26",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 26,
+      "subtitle_reference": "Altyazı No: 1245 | Zaman: 01:42:18,601 --> 01:42:19,973",
+      "timecode": "01:42:18,601 --> 01:42:19,973",
+      "context": "Tüm Iron Man zırhları (House Party Protocol) petrol platformuna ulaştığında Tony Stark: 'Jarvis, target Extremis heat signatures. Disable with extreme prejudice.'",
+      "jarvis_utterance": "Yes, sir.",
+      "observed_behaviors": [
+        "talimat_kabul",
+        "yuksek_riskli_eylem"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-27",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 27,
+      "subtitle_reference": "Altyazı No: 1258 | Zaman: 01:44:19,363 --> 01:44:21,645",
+      "timecode": "01:44:19,363 --> 01:44:21,645",
+      "context": "Savaş devam ederken J.A.R.V.I.S., Pepper Potts'un yerini tespit ettiğinde.",
+      "jarvis_utterance": "Sir, I've located Miss Potts.",
+      "observed_behaviors": [
+        "proaktif_konum_bildirimi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-28",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 28,
+      "subtitle_reference": "Altyazı No: 1282, 1284 | Zaman: 01:47:45,083 --> 01:47:50,525",
+      "timecode": "01:47:45,083 --> 01:47:50,525",
+      "context": "Rhodey, Iron Patriot zırhını geri alıp ABD Başkanını güvenli bölgeye götürdükten sonra J.A.R.V.I.S., Tony'ye yeni bir zırh gönderirken.",
+      "jarvis_utterance": "Ready sir?",
+      "observed_behaviors": [
+        "hazirlik_durumu",
+        "alan_guvenligi"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi",
+      "transcription_note": "Kaynak sahne notuna göre önceki cümle Rhodey’e aittir; yalnızca J.A.R.V.I.S.’in son ifadesi kaydedildi.",
+      "attribution_review": {
+        "durum": "kismen_jarvis",
+        "dogrulama": "dosya_notu",
+        "not": "Önceki cümle Rhodey'e aittir (sahne notu); yalnızca 'Ready sir?' J.A.R.V.I.S.'e atfedilir.",
+        "kaynaklar": []
+      }
+    },
+    {
+      "id": "IM3-29",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 29,
+      "subtitle_reference": "Altyazı No: 1292 | Zaman: 01:50:16,411 --> 01:50:18,212",
+      "timecode": "01:50:16,411 --> 01:50:18,212",
+      "context": "Tony Stark, çatı katında Aldrich Killian ile zırhsız yüzleşirken parçalanmış Mark 42 tekrar birleşip uçarak geldiğinde.",
+      "jarvis_utterance": "Mark 42 inbound.",
+      "observed_behaviors": [
+        "olay_uyarisi",
+        "zamanlama"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    },
+    {
+      "id": "IM3-30",
+      "film": "Iron Man 3",
+      "year": 2013,
+      "scene_number": 30,
+      "subtitle_reference": "Altyazı No: 1332-1333, 1335 | Zaman: 01:54:47,170 --> 01:54:57,655",
+      "timecode": "01:54:47,170 --> 01:54:57,655",
+      "context": "Savaş bittikten ve Pepper kurtulduktan sonra Tony Stark, gökyüzünde süzülen tüm zırhlarına bakarak: 'Jarvis, hey.' (Jarvis, hey.)",
+      "jarvis_utterance": "All wrapped up here, sir. Will there be anything else? / The 'clean slate' protocol, sir?",
+      "observed_behaviors": [
+        "tamamlanma_raporu",
+        "sonraki_protokol"
+      ],
+      "ember_application": "davranis_katalogu_test_girdisi"
+    }
+  ],
+  "attribution_summary": {
+    "reviewed_on": "2026-11-26",
+    "basis": "İkinci okuma (J.A.R.V.I.S. Tam Analizi) + web kaynaklarıyla doğrulanabilenler; 'dogrulama' alanı kaydın kanıt düzeyini söyler.",
+    "by_status": {
+      "tartismali": [
+        "IM1-07",
+        "IM2-26",
+        "IM3-17"
+      ],
+      "kaynak_celiskisi": [
+        "IM1-19",
+        "IM1-20"
+      ],
+      "jarvis_degil": [
+        "IM2-07",
+        "IM2-25"
+      ],
+      "kismen_jarvis": [
+        "IM3-03",
+        "IM3-28"
+      ],
+      "eksik_kayit": [
+        "IM3-23"
+      ]
+    },
+    "rule": "durum 'jarvis_degil' veya 'tartismali' olan sahneler behavior_requirements.evidence ve JR source_examples içinde pozitif J.A.R.V.I.S. kanıtı olarak kullanılmaz; excluded_evidence/source_review alanlarında izlenir."
+  }
+}

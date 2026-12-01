@@ -1,0 +1,11 @@
+{
+  "sunucular": {
+    "dosyalar": {
+      "aktif": false,
+      "komut": "npx",
+      "argumanlar": ["-y", "@modelcontextprotocol/server-filesystem", "C:/ember_alan"],
+      "okuma_araclari": ["read_text_file", "list_directory"],
+      "tetik": ["dosya", "klasör"]
+    }
+  }
+}
