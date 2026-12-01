@@ -1,0 +1,5 @@
+# Mikrofonla "Ember" uyandırma (Vosk, çevrimdışı) için paketler. KUR.bat bunları kurar.
+-r requirements.txt
+numpy>=1.26,<3
+sounddevice>=0.4.6
+vosk>=0.3.45

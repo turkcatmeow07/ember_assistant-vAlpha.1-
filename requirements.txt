@@ -1,0 +1,2 @@
+# EMBER çekirdeğinde API anahtarlarını Windows Kimlik Bilgisi Kasası'nda saklamak için.
+keyring>=25.6,<27

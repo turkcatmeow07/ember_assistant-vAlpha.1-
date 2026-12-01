@@ -1,0 +1,8 @@
+# EMA Lightning hoparlor cikisi icin bagimliliklar.
+# Mikrofon/Vosk bu kurulumda bilerek bulunmaz.
+-r requirements.txt
+numpy>=1.26,<3
+sounddevice>=0.4.6
+cmudict>=1.0
+g2p-en>=2.1
+ema-lightning>=1.1.2,<2

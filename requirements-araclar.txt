@@ -1,0 +1,4 @@
+# EMBER araç katmanı (internet, MCP). Kurulum: ARAC_KUR.bat
+-r requirements.txt
+mcp>=1.12,<3        # MCP istemcisi; 1.30 ve 2.3 ile test edildi
+ddgs>=9             # anahtarsız DuckDuckGo araması (resmî API değil; kırılırsa Tavily/Brave anahtarı ekle)
